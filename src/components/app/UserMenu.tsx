@@ -47,7 +47,7 @@ export default function UserMenu({ name, email, compact = false }: { name: strin
             <div className="truncate text-[12.5px] text-black/50">{email}</div>
           </div>
           <div className="my-1 h-px bg-line" />
-          <Link href="/app/settings/profile" onClick={() => setOpen(false)} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[14px] hover:bg-cream">
+          <Link href="/app/profile" onClick={() => setOpen(false)} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[14px] hover:bg-cream">
             <Icon name="user" size={16} className="text-black/55" /> Profile
           </Link>
           <Link href="/app/settings" onClick={() => setOpen(false)} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[14px] hover:bg-cream">

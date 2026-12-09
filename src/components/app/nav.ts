@@ -48,7 +48,9 @@ export const SETTINGS: NavItem = {
   ],
 };
 
-export const ALL_ITEMS = [...NAV.flatMap((g) => g.items), SETTINGS];
+export const PROFILE: NavItem = { href: "/app/profile", label: "Profile", icon: "user" };
+
+export const ALL_ITEMS = [...NAV.flatMap((g) => g.items), SETTINGS, PROFILE];
 
 export const CREATE: { href: string; label: string; icon: IconName; key: string }[] = [
   { href: "/app/invoices/new", label: "Invoice", icon: "invoice", key: "I" },
