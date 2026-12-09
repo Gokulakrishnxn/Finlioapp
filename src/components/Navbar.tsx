@@ -41,7 +41,7 @@ const NAV: NavLink[] = [
     ],
   },
   { label: "Customers", href: "/#customers" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Pricing", href: "/pricing" },
 ];
 
 export default function Navbar() {
@@ -204,7 +204,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-[54px] overflow-y-auto bg-white px-4 pb-10 lg:hidden">
+        <div data-lenis-prevent className="fixed inset-x-0 bottom-0 top-[54px] overflow-y-auto overscroll-contain bg-white px-4 pb-10 lg:hidden">
           <ul className="divide-y divide-line">
             {NAV.map((item) => (
               <li key={item.label}>
