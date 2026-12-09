@@ -119,7 +119,7 @@ export async function DocList({ kind, searchParams }: { kind: Kind; searchParams
 }
 
 /* ---------------------------------------------------------------- Editor data */
-async function editorData() {
+export async function editorData() {
   const { supabase, business } = await requireBusiness();
   const [{ data: customers }, { data: products }] = await Promise.all([
     supabase.from("customers").select("id, name, state_code, email").eq("business_id", business.id).eq("archived", false).order("name"),
