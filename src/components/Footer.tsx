@@ -43,7 +43,7 @@ const COLUMNS: { heading: string; links: [string, string][] }[] = [
   {
     heading: "Company",
     links: [
-      ["About us", "#"],
+      ["About us", "/about"],
       ["Pricing", "/pricing"],
       ["Security", "#"],
       ["Contact sales", "/#contact"],
