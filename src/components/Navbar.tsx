@@ -42,7 +42,6 @@ const NAV: NavLink[] = [
   },
   { label: "Customers", href: "/#customers" },
   { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
 ];
 
 export default function Navbar() {
