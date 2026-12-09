@@ -294,3 +294,34 @@ details.smooth[open]::details-content {
     transition: none;
   }
 }
+
+/* ---------- App UI motion ---------- */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-pop { animation: pop-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: top right; }
+.animate-fade { animation: fade-in 200ms ease-out both; }
+.animate-rise { animation: slide-up 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop, .animate-fade, .animate-rise { animation: none; }
+}
+/* Tabular numbers for money columns */
+.tnum { font-variant-numeric: tabular-nums; }
+@media print {
+  .no-print { display: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; }
+}

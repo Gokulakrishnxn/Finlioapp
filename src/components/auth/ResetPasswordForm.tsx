@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { use, useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { PasswordField, PasswordRules, Spinner, passwordOk } from "./Fields";
+import { updatePassword } from "@/app/(auth)/actions";
 
 function Badge({ children, tone = "cream" }: { children: ReactNode; tone?: "cream" | "green" | "red" }) {
   const bg = { cream: "bg-cream", green: "bg-[#ecf5ee] text-[#2f7a45]", red: "bg-[#fbeee6] text-[#b24f1f]" }[tone];
@@ -21,7 +22,7 @@ const KEY = "M14.5 9.5a3.5 3.5 0 1 1-1-2.5M13.5 7 21 14.5V18h-3v-2h-2v-2l-2.5-2.
 const CHECK = "M5 12.5 10 17l9-10";
 const CLOCK = "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2";
 
-/** Loading placeholder shown while the reset link's token is read from the URL. */
+/** Loading placeholder shown while the recovery session is checked. */
 export function ResetPasswordSkeleton() {
   return (
     <div aria-hidden="true" className="animate-pulse">
@@ -35,16 +36,16 @@ export function ResetPasswordSkeleton() {
   );
 }
 
-export default function ResetPasswordForm({ searchParams }: { searchParams: Promise<{ token?: string | string[] }> }) {
-  const { token } = use(searchParams);
+/** `canReset` is true when the email link signed the user into a recovery session. */
+export default function ResetPasswordForm({ canReset }: { canReset: boolean }) {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [errors, setErrors] = useState<{ password?: string; confirm?: string }>({});
+  const [errors, setErrors] = useState<{ password?: string; confirm?: string; form?: string }>({});
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
 
-  // A link without a token can't reset anything: treat it as invalid or expired.
-  if (!token || Array.isArray(token)) {
+  // Without a recovery session nothing can be reset: treat the link as invalid or expired.
+  if (!canReset) {
     return (
       <div>
         <Badge tone="red">
@@ -77,14 +78,14 @@ export default function ResetPasswordForm({ searchParams }: { searchParams: Prom
         <p className="mt-3 text-[16px] leading-[1.5] text-muted">
           Your new password is set. For your security, we&apos;ve logged you out on your other devices.
         </p>
-        <Link href="/login" className="btn btn-primary mt-8 w-full">
-          Log in
+        <Link href="/app" className="btn btn-primary mt-8 w-full">
+          Go to dashboard
         </Link>
       </div>
     );
   }
 
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
     const next: typeof errors = {};
     if (!passwordOk(password)) next.password = "Your password doesn't meet all the requirements yet.";
@@ -93,12 +94,11 @@ export default function ResetPasswordForm({ searchParams }: { searchParams: Prom
     setErrors(next);
     if (Object.keys(next).length) return;
 
-    // TODO: send `token` and the new password to the real reset API. For now this only simulates the request.
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setDone(true);
-    }, 900);
+    const res = await updatePassword(password);
+    setLoading(false);
+    if (res.ok) setDone(true);
+    else setErrors({ form: res.error });
   }
 
   const matches = confirm.length > 0 && confirm === password;
@@ -143,6 +143,12 @@ export default function ResetPasswordForm({ searchParams }: { searchParams: Prom
           />
           {matches && !errors.confirm && <p className="mt-1.5 text-[13px] text-[#2f7a45]">Passwords match</p>}
         </div>
+
+        {errors.form && (
+          <p role="alert" className="rounded-xl bg-[#fbeee6] px-4 py-3 text-[14px] text-[#b24f1f]">
+            {errors.form}
+          </p>
+        )}
 
         <button type="submit" disabled={loading} className="btn btn-primary w-full gap-2 disabled:opacity-70">
           {loading && <Spinner />}

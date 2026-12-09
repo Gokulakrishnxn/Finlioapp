@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, type FormEvent } from "react";
+import { signIn } from "@/app/(auth)/actions";
 import { Field, PasswordField, SocialButtons, Spinner, isEmail } from "./Fields";
 
 export default function LoginForm() {
@@ -10,8 +12,16 @@ export default function LoginForm() {
   const [remember, setRemember] = useState(true);
   const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({});
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
-  function submit(e: FormEvent) {
+  useEffect(() => {
+    // Read once on mount (not during render) so the page shell stays static.
+    if (new URLSearchParams(window.location.search).get("error") === "link") {
+      setErrors({ form: "That link is invalid or has expired. Log in, or request a new link." });
+    }
+  }, []);
+
+  async function submit(e: FormEvent) {
     e.preventDefault();
     const next: typeof errors = {};
     if (!isEmail(email)) next.email = "Enter the email you signed up with.";
@@ -19,12 +29,16 @@ export default function LoginForm() {
     setErrors(next);
     if (Object.keys(next).length) return;
 
-    // TODO: connect to the real auth API (and use `remember`). For now this only simulates the request.
     setLoading(true);
-    setTimeout(() => {
+    const nextPath = new URLSearchParams(window.location.search).get("next") ?? undefined;
+    const res = await signIn({ email, password, next: nextPath });
+    if (!res.ok) {
       setLoading(false);
-      setErrors({ form: "Login isn't connected to a server yet – this page is a design preview." });
-    }, 900);
+      setErrors({ form: res.error });
+      return;
+    }
+    router.replace(res.next ?? "/app");
+    router.refresh();
   }
 
   return (
@@ -79,7 +93,7 @@ export default function LoginForm() {
         </label>
 
         {errors.form && (
-          <p role="alert" className="rounded-xl bg-cream px-4 py-3 text-[14px] text-muted">
+          <p role="alert" className="rounded-xl bg-[#fbeee6] px-4 py-3 text-[14px] text-[#b24f1f]">
             {errors.form}
           </p>
         )}
