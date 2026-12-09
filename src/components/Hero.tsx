@@ -155,7 +155,7 @@ export default function Hero() {
       <div className="px-4 pt-16 md:px-[60px] md:pt-[122px]">
         <h3 className="t-eyebrow animate-fade-up">Invoicing, spend and AI for growing businesses</h3>
 
-        <div className="mt-[9px] flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mt-[9px] flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
           <h1 className="t-hero animate-fade-up [animation-delay:80ms]" aria-label={`The platform for ${SCENES[scene].phrase}`}>
             <span className="block" aria-hidden="true">
               The platform for
@@ -178,7 +178,7 @@ export default function Hero() {
             </span>
           </h1>
 
-          <div className="animate-fade-up w-full max-w-[341px] [animation-delay:160ms] lg:mb-[17px]">
+          <div className="animate-fade-up w-full max-w-[520px] [animation-delay:160ms] xl:mb-[17px] xl:max-w-[341px]">
             <p className="t-body">
               Payments and invoicing, spend management and Finlio AI in one place – so your finances run themselves
               while you grow.
@@ -244,12 +244,12 @@ export default function Hero() {
           </div>
 
           {/* Product card, crossfades with the scene */}
-          <div className="absolute bottom-10 right-10 hidden md:block">
+          <div className="absolute bottom-4 left-4 right-4 md:bottom-10 md:left-auto md:right-10">
             {SCENES.map((s, i) => (
               <div
                 key={s.phrase}
                 aria-hidden={i !== scene}
-                className="absolute bottom-0 right-0 w-[300px] rounded-2xl bg-white/95 p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)] backdrop-blur transition-all duration-700 ease-out"
+                className="absolute bottom-0 right-0 w-full rounded-2xl bg-white/95 p-5 md:w-[300px] md:p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.5)] backdrop-blur transition-all duration-700 ease-out"
                 style={{
                   opacity: i === scene ? 1 : 0,
                   transform: i === scene ? "none" : "translateY(16px)",
