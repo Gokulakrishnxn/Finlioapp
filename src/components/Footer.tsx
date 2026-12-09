@@ -75,9 +75,9 @@ export default function Footer() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] tracking-[-0.33px] text-subtle">
           <Logo className="!text-[20px] text-black" />
           <span>© 2026 Finlio</span>
-          <Link href="#">User agreement</Link>
-          <Link href="#">Privacy statement</Link>
-          <Link href="#">Cookie policy</Link>
+          <Link href="#" className="py-2 hover:text-black">User agreement</Link>
+          <Link href="#" className="py-2 hover:text-black">Privacy statement</Link>
+          <Link href="#" className="py-2 hover:text-black">Cookie policy</Link>
         </div>
         <span className="text-[13px] text-subtle">English (India)</span>
       </div>

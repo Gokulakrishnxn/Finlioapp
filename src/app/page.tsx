@@ -111,11 +111,11 @@ export default function Home() {
         </section>
 
         {/* Two product cards */}
-        <section id="products" className="grid gap-5 px-4 pt-14 md:grid-cols-2 md:px-[60px] md:pt-[60px]">
+        <section id="products" className="grid gap-5 px-4 pt-14 md:px-[60px] md:pt-[60px] lg:grid-cols-2">
           <Reveal as="article" className="relative flex h-[560px] flex-col overflow-hidden rounded-2xl bg-sand p-8 md:h-[600px] md:p-10">
             <h3 className="t-eyebrow !text-[11px]">Payments & Invoicing</h3>
             <h2 className="t-h4 mt-3 max-w-[480px]">Send invoices, get paid by UPI or card, and sync your books</h2>
-            <Link href={productHref("payments-invoicing")} className="mt-4 text-[15px] tracking-[-0.3px] text-accent hover:underline">
+            <Link href={productHref("payments-invoicing")} className="mt-2 self-start py-2 text-[15px] tracking-[-0.3px] text-accent hover:underline">
               Explore Payments & Invoicing <Arrow />
             </Link>
             <div className="absolute -bottom-8 left-1/2 grid w-[112%] -translate-x-1/2 -rotate-[8deg] grid-cols-4 gap-3 sm:-bottom-10 sm:grid-cols-6 md:gap-4">
@@ -134,7 +134,7 @@ export default function Home() {
           <Reveal as="article" delay={120} className="relative flex h-[560px] flex-col overflow-hidden rounded-2xl bg-sand p-8 md:h-[600px] md:p-10">
             <h3 className="t-eyebrow !text-[11px]">Spend Management</h3>
             <h2 className="t-h4 mt-3 max-w-[480px]">Budgets that enforce themselves, and reimbursements in a day</h2>
-            <Link href={productHref("spend-management")} className="mt-4 text-[15px] tracking-[-0.3px] text-accent hover:underline">
+            <Link href={productHref("spend-management")} className="mt-2 self-start py-2 text-[15px] tracking-[-0.3px] text-accent hover:underline">
               Explore Spend Management <Arrow />
             </Link>
             <div className="absolute bottom-0 left-1/2 flex origin-bottom -translate-x-1/2 scale-[0.72] items-end gap-6 sm:scale-90 md:scale-100">
@@ -229,7 +229,7 @@ export default function Home() {
                 </div>
               ),
             )}
-            <Link href={productHref("spend-management")} className="mt-6 inline-block text-[15px] text-accent hover:underline">
+            <Link href={productHref("spend-management")} className="mt-4 inline-block py-2 text-[15px] text-accent hover:underline">
               Explore Spend Management <Arrow />
             </Link>
           </Reveal>
@@ -292,7 +292,7 @@ export default function Home() {
                 Invoices, payments and expenses sync with Tally, Zoho Books, QuickBooks and Xero. Build on Finlio with our
                 API and webhooks – test keys straight away, no sales call needed.
               </p>
-              <Link href="/#developers" className="mt-6 inline-block text-[15px] text-[#ffb36b] hover:underline">
+              <Link href="/#developers" className="mt-4 inline-block py-2 text-[15px] text-[#ffb36b] hover:underline">
                 View documentation <Arrow />
               </Link>
             </div>
