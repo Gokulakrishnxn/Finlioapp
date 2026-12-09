@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition, type FormEvent, type ReactNode } from "react";
-import { changePassword, saveReminders, saveSettings, updateProfile, type SettingsInput, type SettingsSection } from "@/app/app/settings/actions";
+import { saveReminders, saveSettings, type SettingsInput, type SettingsSection } from "@/app/app/settings/actions";
 import { FormSection, SelectField, SubmitButton, TextArea, TextField, Toggle } from "./form";
 import { Icon } from "./icons";
 import { toast } from "./toast";
@@ -357,48 +357,6 @@ export function RemindersForm({ r }: { r: Rem }) {
       )}
       <SaveRow pending={pending} dirty={dirty} onReset={() => setV(saved)} />
     </form>
-  );
-}
-
-/* ------------------------------------------------------------ Profile */
-export function ProfileForm({ name, email }: { name: string; email: string }) {
-  const f = useForm({ full_name: name });
-  const p = useForm({ password: "", confirm: "" });
-  return (
-    <div className="space-y-6">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          f.run(() => updateProfile(f.v), "Profile updated");
-        }}
-      >
-        <FormSection title="Your details">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <TextField label="Full name" required {...f.field("full_name")} autoComplete="name" />
-            <TextField label="Email" value={email} readOnly disabled hint="Used to sign in" />
-          </div>
-          <SaveRow pending={f.pending} dirty={f.dirty} onReset={f.reset} />
-        </FormSection>
-      </form>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          p.run(async () => {
-            const res = await changePassword(p.v);
-            if (res.ok) p.setV({ password: "", confirm: "" });
-            return res;
-          }, "Password changed");
-        }}
-      >
-        <FormSection title="Password" description="At least 8 characters.">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <TextField label="New password" type="password" autoComplete="new-password" {...p.field("password")} />
-            <TextField label="Confirm password" type="password" autoComplete="new-password" {...p.field("confirm")} />
-          </div>
-          <SaveRow pending={p.pending} dirty={!!p.v.password} onReset={p.reset} label="Change password" />
-        </FormSection>
-      </form>
-    </div>
   );
 }
 

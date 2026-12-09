@@ -73,21 +73,39 @@ export async function saveReminders(input: z.input<typeof reminderSchema>): Prom
   return { ok: true };
 }
 
-export async function updateProfile(input: { full_name: string }): Promise<ActionResult> {
-  const name = z.string().trim().min(1, "Enter your name.").max(80).safeParse(input.full_name);
-  if (!name.success) return { ok: false, error: name.error.issues[0].message, fieldErrors: { full_name: name.error.issues[0].message } };
+const profileSchema = z.object({
+  full_name: z.string().trim().min(1, "Enter your name.").max(80),
+  job_title: optText(60),
+  phone: optText(20).refine((v) => !v || /^\+?[0-9 ()-]{7,20}$/.test(v), "Enter a valid phone number."),
+});
+export type ProfileInput = z.input<typeof profileSchema>;
+
+export async function updateProfile(input: ProfileInput): Promise<ActionResult> {
+  const parsed = profileSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Check the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
   const { supabase } = await requireBusiness();
-  const { error } = await supabase.auth.updateUser({ data: { full_name: name.data } });
+  const { error } = await supabase.auth.updateUser({ data: parsed.data });
   if (error) return { ok: false, error: error.message };
   refresh();
   return { ok: true };
 }
 
-export async function changePassword(input: { password: string; confirm: string }): Promise<ActionResult> {
+export async function changePassword(input: { current: string; password: string; confirm: string }): Promise<ActionResult> {
+  if (!input.current) return { ok: false, error: "Enter your current password.", fieldErrors: { current: "Required." } };
   if (input.password.length < 8) return { ok: false, error: "Use at least 8 characters.", fieldErrors: { password: "Use at least 8 characters." } };
   if (input.password !== input.confirm) return { ok: false, error: "The passwords don't match.", fieldErrors: { confirm: "Doesn't match." } };
-  const { supabase } = await requireBusiness();
+  const { supabase, user } = await requireBusiness();
+  // Re-check the current password so an unattended session can't lock the owner out.
+  const { error: authError } = await supabase.auth.signInWithPassword({ email: user.email!, password: input.current });
+  if (authError) return { ok: false, error: "Your current password is incorrect.", fieldErrors: { current: "Incorrect password." } };
   const { error } = await supabase.auth.updateUser({ password: input.password });
   if (error) return { ok: false, error: error.message.includes("different from the old") ? "Choose a password you haven't used here before." : error.message };
+  return { ok: true };
+}
+
+export async function signOutEverywhere(): Promise<ActionResult> {
+  const { supabase } = await requireBusiness();
+  const { error } = await supabase.auth.signOut({ scope: "global" });
+  if (error) return { ok: false, error: error.message };
   return { ok: true };
 }
