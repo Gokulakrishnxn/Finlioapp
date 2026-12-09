@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { Field, Spinner, isEmail } from "./Fields";
+import { requestPasswordReset } from "@/app/(auth)/actions";
 
 const RESEND_SECONDS = 30;
 
@@ -31,14 +32,16 @@ export default function ForgotPasswordForm() {
     return () => clearTimeout(t);
   }, [wait]);
 
-  // TODO: connect to the real password-reset API. For now this only simulates the request.
-  function request(after: () => void) {
+  async function request(after: () => void) {
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setWait(RESEND_SECONDS);
-      after();
-    }, 900);
+    const res = await requestPasswordReset(email);
+    setLoading(false);
+    if (!res.ok) {
+      setError(res.error);
+      return;
+    }
+    setWait(RESEND_SECONDS);
+    after();
   }
 
   function submit(e: FormEvent) {

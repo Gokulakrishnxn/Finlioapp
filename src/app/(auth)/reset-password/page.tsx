@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import AuthShell from "@/components/auth/AuthShell";
 import ResetPasswordForm, { ResetPasswordSkeleton } from "@/components/auth/ResetPasswordForm";
+import { getUser } from "@/lib/dal";
 
 export const metadata: Metadata = {
   title: "Set a new password – Finlio",
@@ -9,8 +10,13 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-/** Opened from the reset email: /reset-password?token=… */
-export default function ResetPasswordPage(props: PageProps<"/reset-password">) {
+/** The email link goes through /auth/confirm, which signs the user into a recovery session and lands here. */
+async function ResetGate() {
+  const user = await getUser();
+  return <ResetPasswordForm canReset={!!user} />;
+}
+
+export default function ResetPasswordPage() {
   return (
     <AuthShell
       switchText="Remembered it?"
@@ -26,9 +32,9 @@ export default function ResetPasswordPage(props: PageProps<"/reset-password">) {
         },
       }}
     >
-      {/* The token comes from the URL, so it's read at request time behind a Suspense boundary. */}
+      {/* The session comes from cookies, so it's read at request time behind a Suspense boundary. */}
       <Suspense fallback={<ResetPasswordSkeleton />}>
-        <ResetPasswordForm searchParams={props.searchParams} />
+        <ResetGate />
       </Suspense>
     </AuthShell>
   );

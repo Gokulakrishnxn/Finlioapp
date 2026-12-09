@@ -1,24 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { signUp } from "@/app/(auth)/actions";
 import { Field, PasswordField, PasswordRules, SocialButtons, Spinner, isEmail, passwordOk } from "./Fields";
 
 
-type Errors = Partial<Record<"name" | "email" | "company" | "password" | "terms", string>>;
+type Errors = Partial<Record<"name" | "email" | "company" | "password" | "terms" | "form", string>>;
 
 export default function SignupForm() {
   const [form, setForm] = useState({ name: "", email: "", company: "", password: "", terms: false });
   const [errors, setErrors] = useState<Errors>({});
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const router = useRouter();
 
   const set = (k: keyof typeof form) => (v: string | boolean) => {
     setForm((f) => ({ ...f, [k]: v }));
     setErrors((e) => ({ ...e, [k]: undefined }));
   };
 
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
     const next: Errors = {};
     if (!form.name.trim()) next.name = "Enter your full name.";
@@ -29,12 +32,19 @@ export default function SignupForm() {
     setErrors(next);
     if (Object.keys(next).length) return;
 
-    // TODO: connect to the real sign-up API. For now this only simulates the request.
     setLoading(true);
-    setTimeout(() => {
+    const res = await signUp({ name: form.name, email: form.email, company: form.company, password: form.password });
+    if (!res.ok) {
+      setLoading(false);
+      setErrors({ form: res.error });
+      return;
+    }
+    if (res.needsConfirmation) {
       setLoading(false);
       setDone(true);
-    }, 900);
+    } else {
+      router.push("/app");
+    }
   }
 
   if (done) {
@@ -121,6 +131,12 @@ export default function SignupForm() {
           </label>
           {errors.terms && <p className="mt-1.5 text-[13px] text-[#c0392b]">{errors.terms}</p>}
         </div>
+
+        {errors.form && (
+          <p role="alert" className="rounded-xl bg-[#fbeee6] px-4 py-3 text-[14px] text-[#b24f1f]">
+            {errors.form}
+          </p>
+        )}
 
         <button type="submit" disabled={loading} className="btn btn-primary w-full gap-2 disabled:opacity-70">
           {loading && <Spinner />}
