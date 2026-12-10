@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "./icons";
 import { FieldError, Label, btn, inputCls } from "./ui";
 
@@ -164,15 +165,29 @@ export function Dialog({ open, onClose, title, description, children, width = 46
     const prev = document.activeElement as HTMLElement | null;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
-    requestAnimationFrame(() => ref.current?.querySelector<HTMLElement>("input,select,textarea,button")?.focus());
+    requestAnimationFrame(() => {
+      const root = ref.current;
+      // Prefer the first form field; fall back to the first button (e.g. confirm dialogs).
+      const target =
+        root?.querySelector<HTMLElement>("input:not([type=hidden]):not([disabled]),select,textarea") ??
+        root?.querySelector<HTMLElement>("[data-autofocus],button:not([aria-label=Close])") ??
+        root?.querySelector<HTMLElement>("button");
+      target?.focus();
+    });
+    const html = document.documentElement;
+    const prevOverflow = html.style.overflow;
+    html.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
+      html.style.overflow = prevOverflow;
       prev?.focus();
     };
   }, [open, onClose]);
-  if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-[75] flex items-end justify-center sm:items-center sm:p-4">
+  if (!open || typeof document === "undefined") return null;
+  // Portal to <body>: a transformed/filtered ancestor would otherwise trap `position: fixed`
+  // inside the page content instead of covering the whole viewport.
+  return createPortal(
+    <div className="app-dark fixed inset-0 z-[75] flex items-end justify-center sm:items-center sm:p-6" style={{ background: "transparent" }}>
       <div className="animate-fade absolute inset-0 bg-ink/60 backdrop-blur-[2px]" onClick={onClose} />
       <div
         ref={ref}
@@ -180,7 +195,7 @@ export function Dialog({ open, onClose, title, description, children, width = 46
         aria-modal="true"
         aria-label={title}
         data-lenis-prevent
-        className="animate-rise relative max-h-[90dvh] w-full overflow-y-auto rounded-t-2xl border border-line bg-white p-5 sm:rounded-2xl sm:p-6"
+        className="animate-rise relative max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-2xl border border-line bg-white p-5 sm:max-h-[min(85dvh,820px)] sm:rounded-2xl sm:p-6"
         style={{ maxWidth: width }}
       >
         <div className="mb-4 flex items-start justify-between gap-4">
@@ -194,6 +209,7 @@ export function Dialog({ open, onClose, title, description, children, width = 46
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
