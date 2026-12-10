@@ -52,7 +52,7 @@ export default function CollectionsChart({ data }: { data: Point[] }) {
                     style={{ height: h }}
                   />
                   {hover === i && (
-                    <div className="animate-fade pointer-events-none absolute z-10 -translate-y-2 whitespace-nowrap rounded-lg bg-black px-2.5 py-1.5 text-[12px] text-white shadow-lg" style={{ bottom: h }}>
+                    <div className="animate-fade pointer-events-none absolute z-10 -translate-y-2 whitespace-nowrap rounded-lg bg-black px-2.5 py-1.5 text-[12px] text-white" style={{ bottom: h }}>
                       <div className="text-white/60">{d.label}</div>
                       <div className="tnum font-medium">{inr(d.amount)}</div>
                     </div>

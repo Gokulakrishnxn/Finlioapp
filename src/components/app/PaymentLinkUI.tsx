@@ -237,7 +237,7 @@ export function PaymentLinkForm({
           <div className="text-[12px] font-medium tracking-wide text-black/45 uppercase">
             Preview
           </div>
-          <div className="theme-light mt-2 rounded-2xl border border-line bg-white p-5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)]">
+          <div className="theme-light mt-2 rounded-2xl border border-line bg-white p-5">
             <div className="text-[12.5px] text-black/50">Pay your business</div>
             <div className="mt-1 text-[17px] font-semibold break-words">
               {v.title || "Payment link title"}

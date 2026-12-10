@@ -39,7 +39,7 @@ async function Profile() {
   const meta = user.user_metadata ?? {};
   const name = (meta.full_name as string | undefined) || user.email!.split("@")[0]!;
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("") || "?";
-  const accent = business.brand_color && business.brand_color !== "#000000" ? business.brand_color : "#e8743d";
+  const accent = business.brand_color && business.brand_color !== "#000000" ? business.brand_color : "#8b857e";
   const today = todayIso();
 
   const { data: docs } = await supabase
@@ -92,16 +92,8 @@ async function Profile() {
     <div className="animate-rise mx-auto max-w-[1120px]">
       {/* Cover + identity */}
       <section className="relative overflow-hidden rounded-3xl border border-line bg-white">
-        <div className="relative h-36 md:h-44" style={{ background: `linear-gradient(115deg, ${accent} 0%, ${accent}e6 40%, #d9622b 130%)` }}>
-          <svg className="absolute inset-0 h-full w-full opacity-[0.14]" aria-hidden="true">
-            <defs>
-              <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-                <path d="M28 0H0V28" fill="none" stroke="#fff" strokeWidth="1" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
-          </svg>
-          <div className="absolute -right-16 -bottom-24 h-64 w-64 rounded-full bg-snow/10 blur-2xl" />
+        <div className="relative h-24 md:h-28" style={{ background: `color-mix(in oklab, ${accent} 18%, #141312)` }}>
+          
           <div className="absolute top-4 right-4 flex gap-2">
             <LinkButton href="/app/settings/profile" size="sm" icon="edit" className="bg-ink/25 text-snow ring-snow/25 backdrop-blur hover:bg-ink/40">
               Edit profile
@@ -111,8 +103,8 @@ async function Profile() {
         <div className="px-5 pb-6 md:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:gap-6">
             <span
-              className="relative z-10 -mt-14 flex h-28 w-28 shrink-0 items-center justify-center rounded-[28px] border-[5px] border-white text-[38px] font-semibold tracking-[-0.02em] text-snow shadow-[0_14px_30px_-12px_rgba(0,0,0,0.45)] md:-mt-16 md:h-32 md:w-32 md:text-[44px]"
-              style={{ background: `linear-gradient(145deg, ${accent}, #0c0b0a)` }}
+              className="relative z-10 -mt-14 flex h-28 w-28 shrink-0 items-center justify-center rounded-[28px] border-[5px] border-white text-[38px] font-semibold tracking-[-0.02em] text-snow md:-mt-16 md:h-32 md:w-32 md:text-[44px]"
+              style={{ background: `color-mix(in oklab, ${accent} 30%, #201e1b)` }}
             >
               {initials}
             </span>
@@ -194,7 +186,7 @@ async function Profile() {
                   <span className="tnum text-[11px] text-black/45 opacity-0 transition-opacity group-hover:opacity-100">{m.total ? moneyShort(m.total) : ""}</span>
                   <div
                     className="w-full max-w-[48px] rounded-t-lg transition-all"
-                    style={{ height: `${Math.max(3, (m.total / peak) * 100)}%`, background: i === 5 ? `linear-gradient(180deg, ${accent}, ${accent}aa)` : "color-mix(in oklab, var(--color-black) 12%, transparent)" }}
+                    style={{ height: `${Math.max(3, (m.total / peak) * 100)}%`, background: i === 5 ? "var(--color-black)" : "color-mix(in oklab, var(--color-black) 14%, transparent)" }}
                     title={money(m.total)}
                   />
                   <span className={`text-[12px] ${i === 5 ? "font-medium text-black" : "text-black/45"}`}>{m.label}</span>

@@ -5,10 +5,10 @@ import type { Tone } from "@/lib/status";
 
 /* ---------- Buttons ---------- */
 const BTN = {
-  base: "inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] font-medium transition-[background,color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  base: "inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] font-medium transition-[background,color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/60",
   size: { sm: "h-8 px-3 text-[13px]", md: "h-9 px-3.5 text-[14px]", lg: "h-11 px-5 text-[15px]" },
   variant: {
-    primary: "bg-black text-white hover:bg-black/90 shadow-[0_1px_0_rgba(255,255,255,0.5)_inset,0_6px_16px_-8px_rgba(243,239,234,0.35)]",
+    primary: "bg-black text-white hover:bg-black/90",
     secondary: "bg-white text-black ring-1 ring-inset ring-line hover:bg-cream hover:ring-black/15",
     ghost: "text-black/70 hover:bg-cream hover:text-black",
     danger: "bg-white text-bad ring-1 ring-inset ring-bad-ring hover:bg-bad-soft",
@@ -59,7 +59,7 @@ export function PageHeader({ title, description, actions, back }: { title: React
 
 export function Card({ children, className = "", title, action, padded = true }: { children: ReactNode; className?: string; title?: ReactNode; action?: ReactNode; padded?: boolean }) {
   return (
-    <section className={`surface rounded-2xl border border-line bg-white ${className}`}>
+    <section className={`rounded-2xl border border-line bg-white ${className}`}>
       {(title || action) && (
         <div className="flex items-center justify-between gap-3 px-5 pt-4 pb-1">
           {title && <h2 className="text-[14px] font-semibold">{title}</h2>}
@@ -74,7 +74,7 @@ export function Card({ children, className = "", title, action, padded = true }:
 export function EmptyState({ icon, title, children, action }: { icon: IconName; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-soft px-6 py-14 text-center md:py-20">
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-accent shadow-[0_8px_24px_-10px_rgba(232,116,61,0.45)]">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-black/70">
         <Icon name={icon} size={20} />
       </span>
       <h2 className="mt-4 text-[16px] font-semibold">{title}</h2>
@@ -104,7 +104,7 @@ export function Badge({ tone = "gray", children }: { tone?: Tone; children: Reac
 
 /* ---------- Forms (uncontrolled-friendly, server-safe) ---------- */
 export const inputCls =
-  "h-10 w-full min-w-0 rounded-[10px] border border-line bg-soft px-3 text-[14px] text-black placeholder:text-black/30 transition-[border,box-shadow,background] outline-none hover:border-black/20 focus:border-accent/70 focus:bg-white focus:shadow-[0_0_0_3px_var(--focus)] disabled:bg-cream disabled:text-black/50 aria-[invalid=true]:border-bad";
+  "h-10 w-full min-w-0 rounded-[10px] border border-line bg-soft px-3 text-[14px] text-black placeholder:text-black/30 transition-[border,box-shadow,background] outline-none hover:border-black/20 focus:border-black/40 focus:bg-white focus:shadow-[0_0_0_3px_var(--focus)] disabled:bg-cream disabled:text-black/50 aria-[invalid=true]:border-bad";
 
 export function Label({ children, htmlFor, required, hint }: { children: ReactNode; htmlFor?: string; required?: boolean; hint?: ReactNode }) {
   return (

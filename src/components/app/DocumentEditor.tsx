@@ -170,7 +170,7 @@ function ProductPicker({
       {open && matches.length > 0 && (
         <ul
           data-lenis-prevent
-          className="animate-pop absolute top-11 right-0 left-0 z-40 max-h-64 overflow-y-auto rounded-xl border border-line bg-white p-1 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.2)]"
+          className="animate-pop absolute top-11 right-0 left-0 z-40 max-h-64 overflow-y-auto rounded-xl border border-line bg-white p-1"
           style={{ transformOrigin: "top" }}
         >
           {matches.map((p, i) => (

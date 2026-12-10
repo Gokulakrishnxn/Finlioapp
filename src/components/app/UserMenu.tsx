@@ -41,7 +41,7 @@ export default function UserMenu({ name, email, compact = false }: { name: strin
         )}
       </button>
       {open && (
-        <div className={`animate-pop absolute z-50 w-60 rounded-xl border border-line bg-white p-1.5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.65)] ${compact ? "bottom-0 left-11" : "bottom-14 left-0"}`}>
+        <div className={`animate-pop absolute z-50 w-60 rounded-xl border border-line bg-white p-1.5 ${compact ? "bottom-0 left-11" : "bottom-14 left-0"}`}>
           <div className="px-2.5 py-2">
             <div className="truncate text-[14px] font-medium">{name}</div>
             <div className="truncate text-[12.5px] text-black/50">{email}</div>

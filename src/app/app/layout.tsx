@@ -27,7 +27,7 @@ async function Account({ compact }: { compact?: boolean }) {
 /** Shown while the shell (which reads the URL to highlight navigation) streams in. */
 function ShellFallback() {
   return (
-    <div className="app-dark app-glow flex min-h-dvh">
+    <div className="app-dark bg-canvas flex min-h-dvh">
       <div className="hidden w-[56px] shrink-0 border-r border-line md:block" />
       <div className="flex-1 px-4 py-6 sm:px-8">
         <PageSkeleton />

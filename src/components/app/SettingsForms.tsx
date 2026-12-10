@@ -191,7 +191,7 @@ export function BrandingForm({ b }: { b: { name: string; logo_url: string | null
 
       <aside className="lg:sticky lg:top-6 lg:self-start">
         <div className="text-[12px] font-medium tracking-wide text-black/45 uppercase">Preview</div>
-        <div className="theme-light mt-2 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)]">
+        <div className="theme-light mt-2 overflow-hidden rounded-2xl border border-line bg-white">
           <div className="h-1.5" style={{ background: color }} />
           <div className="p-5">
             <div className="flex items-start justify-between gap-3">
@@ -346,7 +346,7 @@ export function RemindersForm({ r }: { r: Rem }) {
               <li key={t.label} className="flex min-w-[84px] flex-1 flex-col items-center text-center">
                 <div className="flex w-full items-center">
                   <span className={`h-px flex-1 ${i === 0 ? "bg-transparent" : "bg-black/15"}`} />
-                  <span className={`h-3 w-3 shrink-0 rounded-full ${t.d === 0 ? "bg-accent" : t.d > 0 ? "bg-bad" : "bg-black/60"}`} />
+                  <span className={`h-3 w-3 shrink-0 rounded-full ${t.d === 0 ? "bg-black/60" : t.d > 0 ? "bg-bad" : "bg-black/60"}`} />
                   <span className={`h-px flex-1 ${i === timeline.length - 1 ? "bg-transparent" : "bg-black/15"}`} />
                 </div>
                 <span className="mt-2 text-[12px] text-black/60">{t.label}</span>

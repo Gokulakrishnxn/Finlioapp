@@ -33,7 +33,7 @@ function MoreMenu({ items }: { items: { label: string; icon: IconName; onClick: 
         <Icon name="more" size={18} strokeWidth={2.6} />
       </button>
       {open && (
-        <div role="menu" className="animate-pop absolute right-0 top-11 z-40 w-52 rounded-xl border border-line bg-white p-1.5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+        <div role="menu" className="animate-pop absolute right-0 top-11 z-40 w-52 rounded-xl border border-line bg-white p-1.5">
           {items.map((it) => (
             <button
               key={it.label}

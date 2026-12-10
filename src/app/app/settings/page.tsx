@@ -52,7 +52,7 @@ async function Settings() {
       )}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map((c) => (
-          <Link key={c.href} href={c.href} className="group flex flex-col rounded-2xl border border-line bg-white p-5 transition-all hover:border-black/20 hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)]">
+          <Link key={c.href} href={c.href} className="group flex flex-col rounded-2xl border border-line bg-white p-5 transition-all hover:border-black/20">
             <div className="flex items-start justify-between gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cream text-black/75">
                 <Icon name={c.icon} size={19} />

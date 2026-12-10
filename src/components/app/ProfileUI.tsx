@@ -31,7 +31,7 @@ function Panel({
   return (
     <section
       id={id}
-      className="surface scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-white"
+      className="scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-white"
     >
       <div className="flex items-start gap-3 px-5 pt-5 md:px-6 md:pt-6">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-cream text-black/70">

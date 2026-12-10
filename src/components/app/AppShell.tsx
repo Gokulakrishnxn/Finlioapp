@@ -61,12 +61,12 @@ function CreateMenu() {
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => setOpen((o) => !o)}
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-b from-[#f08a52] to-[#d65f28] text-snow shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset,0_6px_18px_-6px_rgba(232,116,61,0.7)] transition-transform hover:scale-105 active:scale-95"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-white transition-transform hover:scale-105 active:scale-95"
       >
         <Icon name="plus" size={18} strokeWidth={2} className={`transition-transform duration-200 ${open ? "rotate-45" : ""}`} />
       </button>
       {open && (
-        <div role="menu" className="animate-pop surface absolute right-0 top-10 z-50 w-60 rounded-xl border border-line bg-white p-1.5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.6)]">
+        <div role="menu" className="animate-pop surface absolute right-0 top-10 z-50 w-60 rounded-xl border border-line bg-white p-1.5">
           <div className="px-2.5 pt-1.5 pb-1 text-[12px] font-medium text-black/45">Create new</div>
           {CREATE.map((c) => (
             <Link
@@ -100,10 +100,10 @@ function Rail({ pathname, account }: { pathname: string; account: ReactNode }) {
                 href={item.href}
                 aria-label={item.label}
                 aria-current={active ? "page" : undefined}
-                className={`group relative flex h-9 w-9 items-center justify-center rounded-[10px] transition-colors ${active ? "bg-cream text-black ring-1 ring-line before:absolute before:-left-[10px] before:h-4 before:w-[3px] before:rounded-full before:bg-accent" : "text-black/50 hover:bg-cream hover:text-black"}`}
+                className={`group relative flex h-9 w-9 items-center justify-center rounded-[10px] transition-colors ${active ? "bg-cream text-black ring-1 ring-line before:absolute before:-left-[10px] before:h-4 before:w-[3px] before:rounded-full before:bg-black/70" : "text-black/50 hover:bg-cream hover:text-black"}`}
               >
                 <Icon name={item.icon} size={18} />
-                <span className="pointer-events-none absolute left-11 z-50 whitespace-nowrap rounded-md border border-line bg-white px-2 py-1 text-[12px] font-medium text-black opacity-0 shadow-lg transition-opacity delay-150 group-hover:opacity-100">
+                <span className="pointer-events-none absolute left-11 z-50 whitespace-nowrap rounded-md border border-line bg-white px-2 py-1 text-[12px] font-medium text-black opacity-0 transition-opacity delay-150 group-hover:opacity-100">
                   {item.label}
                 </span>
               </Link>
@@ -192,7 +192,7 @@ function MobileDrawer({ open, onClose, pathname, account }: { open: boolean; onC
         aria-modal="true"
         aria-label="Navigation"
         data-lenis-prevent
-        className={`absolute inset-y-0 left-0 flex w-[min(320px,85vw)] flex-col border-r border-line bg-white shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={`absolute inset-y-0 left-0 flex w-[min(320px,85vw)] flex-col border-r border-line bg-white transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex-1 overflow-y-auto p-3">
           {NAV.map((g, i) => (
@@ -230,12 +230,12 @@ export default function AppShell({ workspace, account, accountCompact, children 
   }, []);
 
   return (
-    <div className="app-dark app-glow flex min-h-dvh flex-col text-[14px]">
+    <div className="app-dark bg-canvas flex min-h-dvh flex-col text-[14px]">
       <header className="sticky top-0 z-40 flex h-12 shrink-0 items-center gap-2 border-b border-line bg-canvas/75 px-3 backdrop-blur-xl md:px-4">
         <button type="button" aria-label="Open navigation" onClick={() => setDrawer(true)} className="-ml-1 flex h-8 w-8 items-center justify-center rounded-lg text-black/70 hover:bg-cream md:hidden">
           <Icon name="sidebar" size={18} />
         </button>
-        <Link href="/app" aria-label="Finlio overview" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-gradient-to-br from-[#f39a62] via-[#e8743d] to-[#b9481a] text-[15px] font-semibold leading-none tracking-[-0.04em] text-snow shadow-[0_0_0_1px_rgba(255,255,255,0.14)_inset,0_4px_14px_-4px_rgba(232,116,61,0.6)]">
+        <Link href="/app" aria-label="Finlio overview" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-black text-[15px] font-semibold leading-none tracking-[-0.04em] text-white">
           f
         </Link>
         <span className="text-black/20">/</span>

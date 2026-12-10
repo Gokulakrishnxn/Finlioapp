@@ -71,9 +71,9 @@ export function Toggle({ checked, onChange, label, description }: { checked: boo
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={`relative mt-0.5 h-6 w-10 shrink-0 rounded-full transition-colors duration-200 ${checked ? "bg-accent shadow-[0_0_12px_-2px_rgba(232,116,61,0.6)]" : "bg-black/15"}`}
+        className={`relative mt-0.5 h-6 w-10 shrink-0 rounded-full transition-colors duration-200 ${checked ? "bg-black" : "bg-black/15"}`}
       >
-        <span className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-snow shadow transition-transform duration-200 ${checked ? "translate-x-4" : ""}`} />
+        <span className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white transition-transform duration-200 ${checked ? "translate-x-4" : ""}`} />
       </button>
     </label>
   );
@@ -92,7 +92,7 @@ export function ChoiceCards<T extends string>({ value, onChange, options }: { va
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.value)}
-            className={`flex flex-col items-center gap-1.5 rounded-xl border py-4 text-[14px] font-medium transition-all ${on ? "border-accent/70 bg-white shadow-[0_0_0_3px_var(--focus)]" : "border-line bg-soft text-black/60 hover:border-black/20"}`}
+            className={`flex flex-col items-center gap-1.5 rounded-xl border py-4 text-[14px] font-medium transition-all ${on ? "border-black/40 bg-white shadow-[0_0_0_3px_var(--focus)]" : "border-line bg-soft text-black/60 hover:border-black/20"}`}
           >
             <Icon name={o.icon} size={20} />
             {o.label}
@@ -113,7 +113,7 @@ export function Segmented<T extends string>({ value, onChange, options, size = "
           role="tab"
           aria-selected={o.value === value}
           onClick={() => onChange(o.value)}
-          className={`rounded-[8px] font-medium transition-all ${size === "sm" ? "px-2.5 py-1 text-[12.5px]" : "px-3 py-1.5 text-[13.5px]"} ${o.value === value ? "bg-cream text-black shadow-[0_1px_2px_rgba(0,0,0,0.3)] ring-1 ring-line" : "text-black/55 hover:text-black"}`}
+          className={`rounded-[8px] font-medium transition-all ${size === "sm" ? "px-2.5 py-1 text-[12.5px]" : "px-3 py-1.5 text-[13.5px]"} ${o.value === value ? "bg-cream text-black ring-1 ring-line" : "text-black/55 hover:text-black"}`}
         >
           {o.label}
         </button>
@@ -180,7 +180,7 @@ export function Dialog({ open, onClose, title, description, children, width = 46
         aria-modal="true"
         aria-label={title}
         data-lenis-prevent
-        className="animate-rise surface relative max-h-[90dvh] w-full overflow-y-auto rounded-t-2xl border border-line bg-white p-5 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.35)] sm:rounded-2xl sm:p-6"
+        className="animate-rise relative max-h-[90dvh] w-full overflow-y-auto rounded-t-2xl border border-line bg-white p-5 sm:rounded-2xl sm:p-6"
         style={{ maxWidth: width }}
       >
         <div className="mb-4 flex items-start justify-between gap-4">
