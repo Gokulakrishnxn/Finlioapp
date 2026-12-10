@@ -79,7 +79,7 @@ async function Profile() {
   const accent =
     business.brand_color && business.brand_color !== "#000000"
       ? business.brand_color
-      : "#3b281d";
+      : "#e8743d";
 
   const SECTIONS = [
     { href: "#details", label: "Personal details", icon: "user" },
@@ -119,7 +119,7 @@ async function Profile() {
         </div>
         <div className="flex flex-col gap-4 px-5 pb-5 md:flex-row md:items-end md:px-6 md:pt-4 md:pb-6">
           <span
-            className="-mt-10 flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-4 border-white text-[28px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(0,0,0,0.35)] md:-mt-16 md:h-24 md:w-24 md:text-[32px]"
+            className="-mt-10 flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-4 border-white text-[28px] font-semibold text-snow shadow-[0_8px_20px_-8px_rgba(0,0,0,0.35)] md:-mt-16 md:h-24 md:w-24 md:text-[32px]"
             style={{ background: accent }}
           >
             {initials || "?"}

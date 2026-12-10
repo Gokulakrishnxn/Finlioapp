@@ -79,7 +79,7 @@ async function LinkDetail({ params }: { params: PageProps<"/app/payments/links/[
               <ul className="divide-y divide-line">
                 {list.map((p) => (
                   <li key={p.id} className="flex items-center gap-3 px-5 py-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e8f4ec] text-[#22703d]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ok-soft text-ok">
                       <Icon name={p.method === "upi" ? "upi" : p.method === "card" ? "card" : "bank"} size={15} />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -87,10 +87,10 @@ async function LinkDetail({ params }: { params: PageProps<"/app/payments/links/[
                       <div className="truncate text-[12.5px] text-black/50">
                         {dateTime(p.paid_at)} · {METHOD_LABEL[p.method]}
                         {p.payer_email ? ` · ${p.payer_email}` : ""}
-                        {p.source === "simulated" && <span className="ml-1.5 rounded bg-[#fdf3e1] px-1 py-px text-[11px] text-[#9a5b06]">test</span>}
+                        {p.source === "simulated" && <span className="ml-1.5 rounded bg-warn-soft px-1 py-px text-[11px] text-warn">test</span>}
                       </div>
                     </div>
-                    <div className="tnum text-[14px] font-medium text-[#22703d]">+{money(p.amount)}</div>
+                    <div className="tnum text-[14px] font-medium text-ok">+{money(p.amount)}</div>
                   </li>
                 ))}
               </ul>

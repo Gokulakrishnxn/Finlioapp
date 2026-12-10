@@ -26,7 +26,7 @@ export function Toaster() {
     <div aria-live="polite" className="pointer-events-none fixed bottom-5 left-1/2 z-[80] flex -translate-x-1/2 flex-col items-center gap-2">
       {items.map((t) => (
         <div key={t.id} className="animate-rise pointer-events-auto flex items-center gap-2.5 rounded-xl bg-black px-4 py-2.5 text-[14px] text-white shadow-[0_12px_32px_-8px_rgba(0,0,0,0.4)]">
-          <span className={`flex h-5 w-5 items-center justify-center rounded-full ${t.tone === "ok" ? "bg-[#2f9e57]" : "bg-[#d4513b]"}`}>
+          <span className={`flex h-5 w-5 items-center justify-center rounded-full text-snow ${t.tone === "ok" ? "bg-ok-strong" : "bg-bad"}`}>
             <Icon name={t.tone === "ok" ? "check" : "alert"} size={12} strokeWidth={2.4} />
           </span>
           {t.message}

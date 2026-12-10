@@ -113,7 +113,7 @@ async function Schedule({ params }: { params: PageProps<"/app/invoices/recurring
                   const st = docStatus(inv, today);
                   return (
                     <li key={inv.id}>
-                      <Link href={`/app/invoices/${inv.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-[#fbfaf9]">
+                      <Link href={`/app/invoices/${inv.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-hover">
                         <span className="w-28 shrink-0 font-mono text-[13px]">{inv.number ?? "Draft"}</span>
                         <span className="flex-1 text-[13px] text-black/55">{date(inv.issue_date)}</span>
                         <Badge tone={st.tone}>{st.label}</Badge>

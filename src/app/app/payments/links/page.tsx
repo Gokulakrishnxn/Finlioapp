@@ -72,7 +72,7 @@ async function Links() {
         {list.map((l) => {
           const s = linkStatus(l);
           return (
-            <li key={l.id} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[#fbfaf9] md:px-5">
+            <li key={l.id} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-hover md:px-5">
               <Link href={`/app/payments/links/${l.id}`} className="flex min-w-0 flex-1 items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream text-black/70">
                   <Icon name="link" size={17} />

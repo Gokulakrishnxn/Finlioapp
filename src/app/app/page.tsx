@@ -14,7 +14,7 @@ function Stat({ label, value, tone }: { label: string; value: number; tone?: "gr
   return (
     <div className="min-w-0">
       <div className="text-[13px] text-black/55">{label}</div>
-      <div className={`tnum mt-1 truncate text-[20px] font-semibold tracking-[-0.01em] ${tone === "green" ? "text-[#22703d]" : tone === "red" && value > 0 ? "text-[#b42318]" : ""}`}>{money(value)}</div>
+      <div className={`tnum mt-1 truncate text-[20px] font-semibold tracking-[-0.01em] ${tone === "green" ? "text-ok" : tone === "red" && value > 0 ? "text-bad" : ""}`}>{money(value)}</div>
     </div>
   );
 }
@@ -114,13 +114,13 @@ async function Overview() {
       {setupLeft > 0 && (
         <Card className="mb-5" title={`Get set up · ${setup.length - setupLeft} of ${setup.length} done`}>
           <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
-            <div className="h-full rounded-full bg-black transition-[width] duration-700" style={{ width: `${((setup.length - setupLeft) / setup.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-gradient-to-r from-[#d65f28] to-[#f39a62] transition-[width] duration-700" style={{ width: `${((setup.length - setupLeft) / setup.length) * 100}%` }} />
           </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {setup.map((s) => (
               <li key={s.label}>
-                <Link href={s.href} className={`group flex items-center gap-3 rounded-xl border p-3 transition-colors ${s.done ? "border-transparent bg-[#f8f7f5]" : "border-line hover:border-black/25 hover:bg-[#fcfbfa]"}`}>
-                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${s.done ? "bg-[#22703d] text-white" : "border border-black/20"}`}>
+                <Link href={s.href} className={`group flex items-center gap-3 rounded-xl border p-3 transition-colors ${s.done ? "border-transparent bg-soft" : "border-line hover:border-black/25 hover:bg-hover"}`}>
+                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${s.done ? "bg-ok text-snow" : "border border-black/20"}`}>
                     {s.done && <Icon name="check" size={14} strokeWidth={2.2} />}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -162,7 +162,7 @@ async function Overview() {
                         <span className="block truncate text-[14px] font-medium">{c.name}</span>
                         <span className="block text-[12.5px] text-black/50">
                           {c.count} open invoice{c.count === 1 ? "" : "s"}
-                          {c.overdue > 0 && <span className="text-[#b42318]"> · {money(c.overdue)} overdue</span>}
+                          {c.overdue > 0 && <span className="text-bad"> · {money(c.overdue)} overdue</span>}
                         </span>
                       </span>
                       <span className="tnum text-[14px] font-medium">{money(c.due)}</span>

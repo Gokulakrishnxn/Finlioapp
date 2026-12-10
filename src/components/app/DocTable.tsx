@@ -36,7 +36,7 @@ export default function DocTable({ rows, showCustomer = true }: { rows: DocRow[]
           {rows.map((r) => {
             const st = docStatus({ status: r.status!, kind: r.kind, is_overdue: r.is_overdue });
             return (
-              <tr key={r.id} className="group relative border-b border-line transition-colors last:border-0 hover:bg-[#fbfaf9]">
+              <tr key={r.id} className="group relative border-b border-line transition-colors last:border-0 hover:bg-hover">
                 <td className="py-3 pl-5 font-medium">
                   <Link href={base(r)} className="after:absolute after:inset-0">
                     {r.number ?? <span className="text-black/45">Draft</span>}
@@ -47,7 +47,7 @@ export default function DocTable({ rows, showCustomer = true }: { rows: DocRow[]
                   <Badge tone={st.tone}>{st.label}</Badge>
                 </td>
                 <td className="py-3 text-black/60">{date(r.issue_date)}</td>
-                <td className={`py-3 ${r.is_overdue ? "text-[#b42318]" : "text-black/60"}`}>{date(r.due_date)}</td>
+                <td className={`py-3 ${r.is_overdue ? "text-bad" : "text-black/60"}`}>{date(r.due_date)}</td>
                 <td className="tnum py-3 pr-5 text-right">
                   <div className="font-medium">{money(r.total)}</div>
                   {r.status === "partially_paid" && <div className="text-[12px] text-black/50">{money(r.amount_due)} due</div>}

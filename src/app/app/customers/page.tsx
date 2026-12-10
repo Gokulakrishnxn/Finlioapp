@@ -87,14 +87,14 @@ async function Customers({ searchParams }: { searchParams: PageProps<"/app/custo
       </div>
 
       {rows.length === 0 ? (
-        <p className="rounded-2xl bg-[#f8f7f5] px-5 py-10 text-center text-[14px] text-black/55">{q ? `No customers match “${q}”.` : "No archived customers."}</p>
+        <p className="rounded-2xl bg-soft px-5 py-10 text-center text-[14px] text-black/55">{q ? `No customers match “${q}”.` : "No archived customers."}</p>
       ) : (
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
           {rows.map((c) => {
             const d = due.get(c.id);
             return (
               <li key={c.id}>
-                <Link href={`/app/customers/${c.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[#fbfaf9] md:px-5">
+                <Link href={`/app/customers/${c.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-hover md:px-5">
                   <Avatar name={c.name} size={34} />
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[14px] font-medium">{c.name}</div>
@@ -104,7 +104,7 @@ async function Customers({ searchParams }: { searchParams: PageProps<"/app/custo
                   <div className="tnum w-32 text-right">
                     {d ? (
                       <>
-                        <div className={`text-[14px] font-medium ${d.overdue ? "text-[#b42318]" : ""}`}>{money(d.due)}</div>
+                        <div className={`text-[14px] font-medium ${d.overdue ? "text-bad" : ""}`}>{money(d.due)}</div>
                         <div className="text-[12px] text-black/45">{d.overdue ? "overdue" : "outstanding"}</div>
                       </>
                     ) : (

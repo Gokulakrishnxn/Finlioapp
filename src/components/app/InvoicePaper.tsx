@@ -56,7 +56,7 @@ export default function InvoicePaper({ doc, items, business, customer }: { doc: 
   const accent = business.brand_color && business.brand_color !== "#000000" ? business.brand_color : "#3b281d";
 
   return (
-    <article className="print-area relative overflow-hidden rounded-2xl border border-line bg-white text-[13px] leading-[1.5] text-black shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] print:rounded-none print:border-0 print:shadow-none">
+    <article className="theme-light print-area relative overflow-hidden rounded-2xl border border-line bg-white text-[13px] leading-[1.5] text-black shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] print:rounded-none print:border-0 print:shadow-none">
       <div className="h-1.5" style={{ background: accent }} />
       <div className="p-6 sm:p-10">
         <header className="flex flex-wrap items-start justify-between gap-6">

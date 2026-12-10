@@ -459,7 +459,7 @@ export default function DocumentEditor({
                 error={errors.end_date}
               />
               <div className="flex items-end sm:col-span-2">
-                <div className="w-full rounded-xl bg-[#f8f7f5] px-4 py-3">
+                <div className="w-full rounded-xl bg-soft px-4 py-3">
                   <Toggle
                     checked={schedule.auto_send}
                     onChange={(v) =>
@@ -529,7 +529,7 @@ export default function DocumentEditor({
               )}
               <FieldError>{errors.customer_id}</FieldError>
               {customer && !customer.email && (
-                <p className="mt-1.5 text-[12.5px] text-[#9a5b06]">
+                <p className="mt-1.5 text-[12.5px] text-warn">
                   This customer has no email – you can still share the link.
                 </p>
               )}
@@ -618,7 +618,7 @@ export default function DocumentEditor({
             )}
           </div>
           {!business.state_code && (
-            <p className="mt-4 flex items-start gap-2 rounded-xl bg-[#fdf3e1] px-3.5 py-2.5 text-[13px] text-[#7a4805]">
+            <p className="mt-4 flex items-start gap-2 rounded-xl bg-warn-soft px-3.5 py-2.5 text-[13px] text-warn">
               <Icon name="info" size={16} className="mt-px" />
               <span>
                 Add your business state in{" "}
@@ -834,7 +834,7 @@ export default function DocumentEditor({
                         onClick={() =>
                           setLines((ls) => ls.filter((x) => x.key !== l.key))
                         }
-                        className="rounded-lg p-1.5 text-black/35 transition-colors hover:bg-[#fdf3f1] hover:text-[#b42318] disabled:opacity-30"
+                        className="rounded-lg p-1.5 text-black/35 transition-colors hover:bg-bad-soft hover:text-bad disabled:opacity-30"
                       >
                         <Icon name="trash" size={16} />
                       </button>
@@ -877,7 +877,7 @@ export default function DocumentEditor({
                 placeholder="Payment terms, late fees, bank details…"
               />
             </div>
-            <div className="h-fit rounded-xl bg-[#f8f7f5] p-4 text-[14px]">
+            <div className="h-fit rounded-xl bg-soft p-4 text-[14px]">
               <dl className="space-y-2">
                 <div className="flex justify-between">
                   <dt className="text-black/60">Subtotal</dt>

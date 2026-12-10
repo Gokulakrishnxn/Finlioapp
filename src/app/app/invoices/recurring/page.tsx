@@ -88,7 +88,7 @@ async function Recurring() {
       <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
         {list.map((s) => (
           <li key={s.id}>
-            <Link href={`/app/invoices/recurring/${s.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[#fbfaf9] md:px-5">
+            <Link href={`/app/invoices/recurring/${s.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-hover md:px-5">
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${s.active ? "bg-cream text-black/70" : "bg-black/[0.04] text-black/35"}`}>
                 <Icon name={s.active ? "recurring" : "pause"} size={17} />
               </span>

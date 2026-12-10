@@ -31,7 +31,7 @@ function Panel({
   return (
     <section
       id={id}
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-white"
+      className="surface scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-white"
     >
       <div className="flex items-start gap-3 px-5 pt-5 md:px-6 md:pt-6">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-cream text-black/70">
@@ -46,7 +46,7 @@ function Panel({
       </div>
       <div className="px-5 pt-5 pb-5 md:px-6 md:pb-6">{children}</div>
       {footer && (
-        <div className="flex items-center justify-end gap-2 border-t border-line bg-[#fbfaf9] px-5 py-3 md:px-6">
+        <div className="flex items-center justify-end gap-2 border-t border-line bg-hover px-5 py-3 md:px-6">
           {footer}
         </div>
       )}
@@ -149,7 +149,7 @@ export function DetailsPanel({
             <p className="mt-1.5 flex items-center gap-1 text-[12.5px] text-black/50">
               {verified ? (
                 <>
-                  <Icon name="check" size={13} className="text-[#22703d]" />{" "}
+                  <Icon name="check" size={13} className="text-ok" />{" "}
                   Verified · used to sign in
                 </>
               ) : (
@@ -174,10 +174,10 @@ function strength(p: string) {
   if (/[^A-Za-z0-9]/.test(p)) s++;
   const score = Math.min(4, Math.max(1, s - (p.length < 8 ? 1 : 0)));
   return [
-    { score: 1, label: "Weak", color: "#b42318" },
-    { score: 2, label: "Fair", color: "#d9622b" },
-    { score: 3, label: "Good", color: "#9a7a00" },
-    { score: 4, label: "Strong", color: "#22703d" },
+    { score: 1, label: "Weak", color: "var(--bad)" },
+    { score: 2, label: "Fair", color: "var(--accent)" },
+    { score: 3, label: "Good", color: "var(--warn)" },
+    { score: 4, label: "Strong", color: "var(--ok)" },
   ][score - 1];
 }
 
@@ -300,14 +300,14 @@ export function SessionsPanel({
       description="Where you're signed in to Finlio."
     >
       <div className="flex items-center gap-3 rounded-xl border border-line px-4 py-3">
-        <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#e8f4ec] text-[#22703d]">
+        <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-ok-soft text-ok">
           <Icon name="globe" size={16} />
-          <span className="absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#22a055]" />
+          <span className="absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full border-2 border-white bg-ok-strong" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[14px] font-medium">
             {device}{" "}
-            <span className="whitespace-nowrap rounded-full bg-[#e8f4ec] px-2 py-px text-[11px] font-medium text-[#22703d]">
+            <span className="whitespace-nowrap rounded-full bg-ok-soft px-2 py-px text-[11px] font-medium text-ok">
               This device
             </span>
           </div>
@@ -321,7 +321,7 @@ export function SessionsPanel({
           </button>
         </form>
       </div>
-      <div className="mt-4 flex flex-col gap-3 rounded-xl bg-[#f8f7f5] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-4 flex flex-col gap-3 rounded-xl bg-soft px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[13px] text-black/60">
           Lost a device or signed in on a shared computer? End every session at
           once.

@@ -65,7 +65,7 @@ function ProductForm({ product, onDone }: { product: Product | null; onDone: () 
         </SelectField>
         <TextField label="HSN / SAC" hint="Optional" inputMode="numeric" value={v.hsn_sac} onChange={set("hsn_sac")} error={errors.hsn_sac} placeholder="998314" />
       </div>
-      <p className="rounded-lg bg-[#f8f7f5] px-3 py-2 text-[13px] text-black/60">
+      <p className="rounded-lg bg-soft px-3 py-2 text-[13px] text-black/60">
         Customers pay <span className="tnum font-medium text-black">{money(Math.round(gross))}</span> per {v.unit} including GST.
       </p>
       <div className="flex justify-end gap-2 pt-1">
@@ -152,11 +152,11 @@ export default function ProductList({ items, openNew }: { items: Product[]; open
           </div>
 
           {rows.length === 0 ? (
-            <p className="rounded-2xl bg-[#f8f7f5] px-5 py-10 text-center text-[14px] text-black/55">{q ? `No products match “${q}”.` : "No archived products."}</p>
+            <p className="rounded-2xl bg-soft px-5 py-10 text-center text-[14px] text-black/55">{q ? `No products match “${q}”.` : "No archived products."}</p>
           ) : (
             <div className="overflow-hidden rounded-2xl border border-line bg-white">
               <table className="w-full border-collapse text-[14px]">
-                <thead className="hidden border-b border-line bg-[#fbfaf9] text-left text-[12px] text-black/50 md:table-header-group">
+                <thead className="hidden border-b border-line bg-hover text-left text-[12px] text-black/50 md:table-header-group">
                   <tr>
                     <th className="px-5 py-2.5 font-medium">Name</th>
                     <th className="px-3 py-2.5 font-medium">HSN/SAC</th>
@@ -167,7 +167,7 @@ export default function ProductList({ items, openNew }: { items: Product[]; open
                 </thead>
                 <tbody className="divide-y divide-line">
                   {rows.map((p) => (
-                    <tr key={p.id} className="group cursor-pointer transition-colors hover:bg-[#fbfaf9]" onClick={() => setEditing(p)}>
+                    <tr key={p.id} className="group cursor-pointer transition-colors hover:bg-hover" onClick={() => setEditing(p)}>
                       <td className="px-4 py-3 md:px-5">
                         <div className="font-medium">{p.name}</div>
                         <div className="truncate text-[13px] text-black/50">

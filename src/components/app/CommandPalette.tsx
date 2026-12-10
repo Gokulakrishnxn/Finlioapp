@@ -70,7 +70,7 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
   let lastGroup = "";
   return (
     <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]" onKeyDown={(e) => e.key === "Escape" && onClose()}>
-      <div className="animate-fade absolute inset-0 bg-black/25 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="animate-fade absolute inset-0 bg-ink/60 backdrop-blur-[3px]" onClick={onClose} />
       <div role="dialog" aria-modal="true" aria-label="Search" className="animate-pop relative w-full max-w-[560px] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_64px_-12px_rgba(0,0,0,0.3)]">
         <div className="flex items-center gap-2.5 border-b border-line px-4">
           <Icon name="search" size={18} className="text-black/45" />

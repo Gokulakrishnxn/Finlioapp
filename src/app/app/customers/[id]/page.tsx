@@ -86,7 +86,7 @@ async function Customer({ params }: { params: Promise<{ id: string }> }) {
         ].map((s) => (
           <div key={s.label} className="rounded-2xl border border-line bg-white px-5 py-4">
             <div className="text-[13px] text-black/55">{s.label}</div>
-            <div className={`tnum mt-1 text-[20px] font-semibold ${s.red ? "text-[#b42318]" : s.green && s.value ? "text-[#22703d]" : ""}`}>{money(s.value)}</div>
+            <div className={`tnum mt-1 text-[20px] font-semibold ${s.red ? "text-bad" : s.green && s.value ? "text-ok" : ""}`}>{money(s.value)}</div>
           </div>
         ))}
       </div>
@@ -98,7 +98,7 @@ async function Customer({ params }: { params: Promise<{ id: string }> }) {
             {rows.length ? (
               <DocTable rows={rows} showCustomer={false} />
             ) : (
-              <p className="rounded-2xl bg-[#f8f7f5] px-5 py-8 text-center text-[14px] text-black/55">No invoices for {c.name} yet.</p>
+              <p className="rounded-2xl bg-soft px-5 py-8 text-center text-[14px] text-black/55">No invoices for {c.name} yet.</p>
             )}
           </div>
           {!!payments?.length && (
@@ -110,7 +110,7 @@ async function Customer({ params }: { params: Promise<{ id: string }> }) {
                     <span>
                       {METHOD_LABEL[p.method]} <span className="text-black/45">· {date(p.paid_at)}</span>
                     </span>
-                    <span className="tnum font-medium text-[#22703d]">+{money(p.amount)}</span>
+                    <span className="tnum font-medium text-ok">+{money(p.amount)}</span>
                   </li>
                 ))}
               </ul>

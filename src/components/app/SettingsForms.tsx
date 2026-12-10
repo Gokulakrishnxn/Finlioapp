@@ -85,7 +85,7 @@ export function BusinessForm({ b }: { b: Record<string, string | number | null> 
           <div>
             <TextField label="GSTIN" {...f.field("gstin")} placeholder="27ABCDE1234F1Z5" className="font-mono uppercase" maxLength={15} />
             {gstState && gstState !== f.v.state_code && (
-              <button type="button" onClick={() => f.setV((x) => ({ ...x, state_code: gstState }))} className="mt-1.5 text-[12.5px] font-medium text-[#1f5fbf] hover:underline">
+              <button type="button" onClick={() => f.setV((x) => ({ ...x, state_code: gstState }))} className="mt-1.5 text-[12.5px] font-medium text-info hover:underline">
                 Set state to match GSTIN
               </button>
             )}
@@ -136,7 +136,7 @@ export function BankForm({ b }: { b: Record<string, string | number | null> }) {
           <TextField label="IFSC" maxLength={11} {...f.field("bank_ifsc")} placeholder="HDFC0001234" className="font-mono uppercase" />
         </div>
       </FormSection>
-      <div className="flex items-start gap-2.5 rounded-xl bg-[#f8f7f5] px-4 py-3 text-[13px] text-black/60">
+      <div className="flex items-start gap-2.5 rounded-xl bg-soft px-4 py-3 text-[13px] text-black/60">
         <Icon name="lock" size={16} className="mt-px shrink-0" />
         Only people in your workspace can see these details. Customers see them on invoices you send.
       </div>
@@ -175,7 +175,7 @@ export function BrandingForm({ b }: { b: { name: string; logo_url: string | null
                 className={`flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-105 ${color.toLowerCase() === c ? "ring-2 ring-black ring-offset-2" : ""}`}
                 style={{ background: c }}
               >
-                {color.toLowerCase() === c && <Icon name="check" size={15} className="text-white" />}
+                {color.toLowerCase() === c && <Icon name="check" size={15} className="text-snow" />}
               </button>
             ))}
           </div>
@@ -191,7 +191,7 @@ export function BrandingForm({ b }: { b: { name: string; logo_url: string | null
 
       <aside className="lg:sticky lg:top-6 lg:self-start">
         <div className="text-[12px] font-medium tracking-wide text-black/45 uppercase">Preview</div>
-        <div className="mt-2 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)]">
+        <div className="theme-light mt-2 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)]">
           <div className="h-1.5" style={{ background: color }} />
           <div className="p-5">
             <div className="flex items-start justify-between gap-3">
@@ -339,14 +339,14 @@ export function RemindersForm({ r }: { r: Rem }) {
       </FormSection>
 
       {v.enabled && timeline.length > 0 && (
-        <div className="rounded-2xl bg-[#f8f7f5] p-5">
+        <div className="rounded-2xl bg-soft p-5">
           <div className="text-[13px] font-medium text-black/60">Your customer receives</div>
           <ol className="mt-4 flex items-start overflow-x-auto pb-1">
             {timeline.map((t, i) => (
               <li key={t.label} className="flex min-w-[84px] flex-1 flex-col items-center text-center">
                 <div className="flex w-full items-center">
                   <span className={`h-px flex-1 ${i === 0 ? "bg-transparent" : "bg-black/15"}`} />
-                  <span className={`h-3 w-3 shrink-0 rounded-full ${t.d === 0 ? "bg-[#d9622b]" : t.d > 0 ? "bg-[#b42318]" : "bg-black/60"}`} />
+                  <span className={`h-3 w-3 shrink-0 rounded-full ${t.d === 0 ? "bg-accent" : t.d > 0 ? "bg-bad" : "bg-black/60"}`} />
                   <span className={`h-px flex-1 ${i === timeline.length - 1 ? "bg-transparent" : "bg-black/15"}`} />
                 </div>
                 <span className="mt-2 text-[12px] text-black/60">{t.label}</span>

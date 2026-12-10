@@ -33,7 +33,7 @@ function MoreMenu({ items }: { items: { label: string; icon: IconName; onClick: 
         <Icon name="more" size={18} strokeWidth={2.6} />
       </button>
       {open && (
-        <div role="menu" className="animate-pop absolute right-0 top-11 z-40 w-52 rounded-xl border border-line bg-white p-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18)]">
+        <div role="menu" className="animate-pop absolute right-0 top-11 z-40 w-52 rounded-xl border border-line bg-white p-1.5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.65)]">
           {items.map((it) => (
             <button
               key={it.label}
@@ -43,7 +43,7 @@ function MoreMenu({ items }: { items: { label: string; icon: IconName; onClick: 
                 setOpen(false);
                 it.onClick();
               }}
-              className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[14px] ${it.danger ? "text-[#b42318] hover:bg-[#fdf3f1]" : "hover:bg-cream"}`}
+              className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[14px] ${it.danger ? "text-bad hover:bg-bad-soft" : "hover:bg-cream"}`}
             >
               <Icon name={it.icon} size={16} className={it.danger ? "" : "text-black/55"} />
               {it.label}

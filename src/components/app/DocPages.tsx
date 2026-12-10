@@ -112,7 +112,7 @@ export async function DocList({ kind, searchParams }: { kind: Kind; searchParams
           </p>
         </>
       ) : (
-        <p className="rounded-2xl bg-[#f8f7f5] px-5 py-10 text-center text-[14px] text-black/55">{q ? `Nothing matches “${q}”.` : `No ${word(kind)}s here.`}</p>
+        <p className="rounded-2xl bg-soft px-5 py-10 text-center text-[14px] text-black/55">{q ? `Nothing matches “${q}”.` : `No ${word(kind)}s here.`}</p>
       )}
     </div>
   );
@@ -136,7 +136,7 @@ export async function DocNew({ kind, searchParams }: { kind: Kind; searchParams:
     <div className="animate-rise">
       <PageHeader title={`New ${word(kind)}`} back={{ href: base(kind), label: kind === "quote" ? "Quotes" : "Invoices" }} />
       {!business.upi_id && !business.bank_account_number && kind === "invoice" && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-xl bg-[#fdf3e1] px-4 py-3 text-[13.5px] text-[#7a4805]">
+        <div className="mb-5 flex items-start gap-2.5 rounded-xl bg-warn-soft px-4 py-3 text-[13.5px] text-warn">
           <Icon name="alert" size={17} className="mt-px" />
           <span>
             Add your bank account or UPI ID in{" "}
@@ -245,9 +245,9 @@ export async function DocDetail({ kind, params }: { kind: Kind; params: Promise<
           {kind === "invoice" && doc.status !== "draft" && (
             <Card>
               <div className="text-[13px] text-black/55">Amount due</div>
-              <div className={`tnum mt-1 text-[26px] font-semibold tracking-[-0.02em] ${doc.is_overdue ? "text-[#b42318]" : ""}`}>{money(doc.amount_due)}</div>
+              <div className={`tnum mt-1 text-[26px] font-semibold tracking-[-0.02em] ${doc.is_overdue ? "text-bad" : ""}`}>{money(doc.amount_due)}</div>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
-                <div className="h-full rounded-full bg-[#22703d] transition-[width] duration-700" style={{ width: `${doc.total ? Math.min(100, ((doc.amount_paid ?? 0) / doc.total) * 100) : 0}%` }} />
+                <div className="h-full rounded-full bg-ok transition-[width] duration-700" style={{ width: `${doc.total ? Math.min(100, ((doc.amount_paid ?? 0) / doc.total) * 100) : 0}%` }} />
               </div>
               <div className="mt-2 flex justify-between text-[12.5px] text-black/50">
                 <span>{money(doc.amount_paid)} paid</span>
@@ -271,11 +271,11 @@ export async function DocDetail({ kind, params }: { kind: Kind; params: Promise<
                     <div className="min-w-0">
                       <div className="text-[13.5px]">
                         {METHOD_LABEL[p.method]}
-                        {p.source === "simulated" && <span className="ml-1.5 rounded bg-[#fdf3e1] px-1 py-px text-[11px] text-[#9a5b06]">test</span>}
+                        {p.source === "simulated" && <span className="ml-1.5 rounded bg-warn-soft px-1 py-px text-[11px] text-warn">test</span>}
                       </div>
                       <div className="truncate text-[12px] text-black/45">{p.note || p.gateway_ref || date(p.paid_at)}</div>
                     </div>
-                    <span className="tnum text-[13.5px] font-medium text-[#22703d]">+{money(p.amount)}</span>
+                    <span className="tnum text-[13.5px] font-medium text-ok">+{money(p.amount)}</span>
                   </li>
                 ))}
               </ul>
@@ -286,7 +286,7 @@ export async function DocDetail({ kind, params }: { kind: Kind; params: Promise<
               {(activity ?? []).map((a, i, arr) => (
                 <li key={a.id} className="relative flex gap-3 pb-4 last:pb-0">
                   {i < arr.length - 1 && <span className="absolute top-4 left-[5px] h-full w-px bg-line" />}
-                  <span className={`relative mt-1.5 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-white ring-1 ${a.type === "payment" ? "bg-[#22703d] ring-[#22703d]/30" : a.type === "viewed" ? "bg-[#2457a6] ring-[#2457a6]/30" : "bg-black/25 ring-black/10"}`} />
+                  <span className={`relative mt-1.5 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-white ring-1 ${a.type === "payment" ? "bg-ok ring-ok/30" : a.type === "viewed" ? "bg-info ring-info/30" : "bg-black/25 ring-black/10"}`} />
                   <div className="min-w-0">
                     <div className="text-[13.5px]">{a.message}</div>
                     <div className="text-[12px] text-black/45">{dateTime(a.created_at)}</div>

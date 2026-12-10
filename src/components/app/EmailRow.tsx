@@ -20,7 +20,7 @@ export function EmailRow({ m }: { m: { id: string; kind: string; to_email: strin
   const k = KIND[m.kind] ?? { label: m.kind, icon: "mail" as IconName };
   return (
     <li>
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[#fbfaf9] md:px-5">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-hover md:px-5">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream text-black/70">
           <Icon name={k.icon} size={16} />
         </span>
@@ -37,7 +37,7 @@ export function EmailRow({ m }: { m: { id: string; kind: string; to_email: strin
         <Icon name="chevronDown" size={16} className={`shrink-0 text-black/35 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="animate-fade border-t border-line bg-[#fbfaf9] px-4 py-4 md:px-5 md:pl-[68px]">
+        <div className="animate-fade border-t border-line bg-hover px-4 py-4 md:px-5 md:pl-[68px]">
           <pre className="font-sans text-[13.5px] leading-[1.6] whitespace-pre-wrap text-black/75">{m.body}</pre>
           {m.invoice_id && (
             <Link href={`/app/invoices/${m.invoice_id}`} className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium hover:underline">

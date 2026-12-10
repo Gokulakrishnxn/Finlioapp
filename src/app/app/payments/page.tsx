@@ -110,13 +110,13 @@ async function Payments({ searchParams }: { searchParams: PageProps<"/app/paymen
             <>
               <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-black/[0.06]">
                 {byMethod.map(([k, v], i) => (
-                  <span key={k} style={{ width: `${(v / received) * 100}%`, background: ["#3b281d", "#d9622b", "#9a7a60", "#c9b59c", "#6e5640"][i % 5] }} />
+                  <span key={k} style={{ width: `${(v / received) * 100}%`, background: ["#e8743d", "#e9c7aa", "#86aef2", "#5cc98a", "#b9a0f2"][i % 5] }} />
                 ))}
               </div>
               <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-black/60">
                 {byMethod.map(([k, v], i) => (
                   <li key={k} className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full" style={{ background: ["#3b281d", "#d9622b", "#9a7a60", "#c9b59c", "#6e5640"][i % 5] }} />
+                    <span className="h-2 w-2 rounded-full" style={{ background: ["#e8743d", "#e9c7aa", "#86aef2", "#5cc98a", "#b9a0f2"][i % 5] }} />
                     {METHOD_LABEL[k as keyof typeof METHOD_LABEL]} <span className="tnum text-black/45">{Math.round((v / received) * 100)}%</span>
                   </li>
                 ))}
@@ -139,31 +139,31 @@ async function Payments({ searchParams }: { searchParams: PageProps<"/app/paymen
       </div>
 
       {list.length === 0 ? (
-        <p className="rounded-2xl bg-[#f8f7f5] px-5 py-10 text-center text-[14px] text-black/55">No payments in this view.</p>
+        <p className="rounded-2xl bg-soft px-5 py-10 text-center text-[14px] text-black/55">No payments in this view.</p>
       ) : (
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
           {list.map((p) => {
             const href = p.invoice ? `/app/invoices/${p.invoice.id}` : p.link ? `/app/payments/links/${p.link.id}` : p.customer ? `/app/customers/${p.customer.id}` : null;
             const inner = (
               <>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8f4ec] text-[#22703d]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ok-soft text-ok">
                   <Icon name={p.method === "upi" ? "upi" : p.method === "card" ? "card" : p.method === "netbanking" || p.method === "bank_transfer" ? "bank" : "wallet"} size={17} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[14px] font-medium">{p.customer?.name ?? p.payer_name ?? "Customer"}</div>
                   <div className="truncate text-[13px] text-black/50">
                     {p.invoice ? `Invoice ${p.invoice.number}` : p.link ? `Link · ${p.link.title}` : p.note || "Payment"} · {METHOD_LABEL[p.method]}
-                    {p.source === "simulated" && <span className="ml-1.5 rounded bg-[#fdf3e1] px-1 py-px text-[11px] text-[#9a5b06]">test</span>}
+                    {p.source === "simulated" && <span className="ml-1.5 rounded bg-warn-soft px-1 py-px text-[11px] text-warn">test</span>}
                   </div>
                 </div>
                 <div className="hidden w-28 text-right text-[13px] text-black/50 sm:block">{date(p.paid_at)}</div>
-                <div className="tnum w-28 text-right text-[14px] font-medium text-[#22703d]">+{money(p.amount)}</div>
+                <div className="tnum w-28 text-right text-[14px] font-medium text-ok">+{money(p.amount)}</div>
               </>
             );
             return (
               <li key={p.id}>
                 {href ? (
-                  <Link href={href} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[#fbfaf9] md:px-5">
+                  <Link href={href} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-hover md:px-5">
                     {inner}
                   </Link>
                 ) : (

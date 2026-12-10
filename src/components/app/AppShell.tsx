@@ -61,12 +61,12 @@ function CreateMenu() {
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => setOpen((o) => !o)}
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-white shadow-[0_1px_2px_rgba(0,0,0,0.25)] transition-transform hover:scale-105 active:scale-95"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-b from-[#f08a52] to-[#d65f28] text-snow shadow-[0_0_0_1px_rgba(255,255,255,0.12)_inset,0_6px_18px_-6px_rgba(232,116,61,0.7)] transition-transform hover:scale-105 active:scale-95"
       >
         <Icon name="plus" size={18} strokeWidth={2} className={`transition-transform duration-200 ${open ? "rotate-45" : ""}`} />
       </button>
       {open && (
-        <div role="menu" className="animate-pop absolute right-0 top-10 z-50 w-60 rounded-xl border border-line bg-white p-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18)]">
+        <div role="menu" className="animate-pop surface absolute right-0 top-10 z-50 w-60 rounded-xl border border-line bg-white p-1.5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.6)]">
           <div className="px-2.5 pt-1.5 pb-1 text-[12px] font-medium text-black/45">Create new</div>
           {CREATE.map((c) => (
             <Link
@@ -90,7 +90,7 @@ function CreateMenu() {
 function Rail({ pathname, account }: { pathname: string; account: ReactNode }) {
   const items = NAV.flatMap((g) => g.items);
   return (
-    <nav aria-label="Main" className="sticky top-12 hidden h-[calc(100dvh-48px)] w-[52px] shrink-0 flex-col items-center border-r border-line bg-white py-3 md:flex">
+    <nav aria-label="Main" className="sticky top-12 hidden h-[calc(100dvh-48px)] w-[56px] shrink-0 flex-col items-center border-r border-line bg-canvas/60 py-3 backdrop-blur md:flex">
       <div className="flex flex-col items-center gap-1">
         {items.map((item, i) => {
           const active = isActive(pathname, item.href, item.exact);
@@ -100,10 +100,10 @@ function Rail({ pathname, account }: { pathname: string; account: ReactNode }) {
                 href={item.href}
                 aria-label={item.label}
                 aria-current={active ? "page" : undefined}
-                className={`group relative flex h-9 w-9 items-center justify-center rounded-[10px] transition-colors ${active ? "bg-cream text-black" : "text-black/55 hover:bg-cream hover:text-black"}`}
+                className={`group relative flex h-9 w-9 items-center justify-center rounded-[10px] transition-colors ${active ? "bg-cream text-black ring-1 ring-line before:absolute before:-left-[10px] before:h-4 before:w-[3px] before:rounded-full before:bg-accent" : "text-black/50 hover:bg-cream hover:text-black"}`}
               >
                 <Icon name={item.icon} size={18} />
-                <span className="pointer-events-none absolute left-11 z-50 whitespace-nowrap rounded-md bg-black px-2 py-1 text-[12px] font-medium text-white opacity-0 shadow-lg transition-opacity delay-150 group-hover:opacity-100">
+                <span className="pointer-events-none absolute left-11 z-50 whitespace-nowrap rounded-md border border-line bg-white px-2 py-1 text-[12px] font-medium text-black opacity-0 shadow-lg transition-opacity delay-150 group-hover:opacity-100">
                   {item.label}
                 </span>
               </Link>
@@ -123,15 +123,15 @@ function SubNav({ pathname }: { pathname: string }) {
   return (
     <>
       {/* Desktop: secondary sidebar */}
-      <aside className="sticky top-12 hidden h-[calc(100dvh-48px)] w-[220px] shrink-0 border-r border-line bg-white px-3 py-4 lg:block">
-        <div className="px-2 pb-3 text-[15px] font-semibold">{section.label}</div>
+      <aside className="sticky top-12 hidden h-[calc(100dvh-48px)] w-[224px] shrink-0 border-r border-line bg-canvas/40 px-3 py-5 lg:block">
+        <div className="px-2 pb-3 text-[11.5px] font-medium tracking-[0.08em] text-black/40 uppercase">{section.label}</div>
         <ul className="space-y-0.5">
           {section.sub.map((s) => (
             <li key={s.href}>
               <Link
                 href={s.href}
                 aria-current={current === s.href ? "page" : undefined}
-                className={`block rounded-lg px-2 py-1.5 text-[14px] transition-colors ${current === s.href ? "bg-cream font-medium text-black" : "text-black/55 hover:bg-cream hover:text-black"}`}
+                className={`block rounded-lg px-2 py-1.5 text-[14px] transition-colors ${current === s.href ? "bg-cream font-medium text-black ring-1 ring-line" : "text-black/55 hover:bg-cream/70 hover:text-black"}`}
               >
                 {s.label}
               </Link>
@@ -140,7 +140,7 @@ function SubNav({ pathname }: { pathname: string }) {
         </ul>
       </aside>
       {/* Tablet / phone: tabs above the content */}
-      <div className="sticky top-12 z-20 -mx-0 border-b border-line bg-white/90 backdrop-blur lg:hidden">
+      <div className="sticky top-12 z-20 -mx-0 border-b border-line bg-canvas/85 backdrop-blur-xl lg:hidden">
         <div className="flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] md:px-6">
           {section.sub.map((s) => (
             <Link
@@ -186,13 +186,13 @@ function MobileDrawer({ open, onClose, pathname, account }: { open: boolean; onC
 
   return (
     <div className={`fixed inset-0 z-[60] md:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
-      <div onClick={onClose} className={`absolute inset-0 bg-black/30 backdrop-blur-[2px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} />
+      <div onClick={onClose} className={`absolute inset-0 bg-ink/60 backdrop-blur-[2px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} />
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Navigation"
         data-lenis-prevent
-        className={`absolute inset-y-0 left-0 flex w-[min(320px,85vw)] flex-col bg-white shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={`absolute inset-y-0 left-0 flex w-[min(320px,85vw)] flex-col border-r border-line bg-white shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex-1 overflow-y-auto p-3">
           {NAV.map((g, i) => (
@@ -230,12 +230,12 @@ export default function AppShell({ workspace, account, accountCompact, children 
   }, []);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-white text-[14px]">
-      <header className="sticky top-0 z-40 flex h-12 shrink-0 items-center gap-2 border-b border-line bg-white/95 px-3 backdrop-blur md:px-4">
+    <div className="app-dark app-glow flex min-h-dvh flex-col text-[14px]">
+      <header className="sticky top-0 z-40 flex h-12 shrink-0 items-center gap-2 border-b border-line bg-canvas/75 px-3 backdrop-blur-xl md:px-4">
         <button type="button" aria-label="Open navigation" onClick={() => setDrawer(true)} className="-ml-1 flex h-8 w-8 items-center justify-center rounded-lg text-black/70 hover:bg-cream md:hidden">
           <Icon name="sidebar" size={18} />
         </button>
-        <Link href="/app" aria-label="Finlio overview" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-black text-[15px] font-semibold leading-none tracking-[-0.04em] text-white">
+        <Link href="/app" aria-label="Finlio overview" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-gradient-to-br from-[#f39a62] via-[#e8743d] to-[#b9481a] text-[15px] font-semibold leading-none tracking-[-0.04em] text-snow shadow-[0_0_0_1px_rgba(255,255,255,0.14)_inset,0_4px_14px_-4px_rgba(232,116,61,0.6)]">
           f
         </Link>
         <span className="text-black/20">/</span>
@@ -256,7 +256,7 @@ export default function AppShell({ workspace, account, accountCompact, children 
           <button
             type="button"
             onClick={() => setPalette(true)}
-            className="hidden h-8 w-[220px] items-center gap-2 rounded-[10px] border border-line px-2.5 text-[13px] text-black/45 transition-colors hover:border-black/20 hover:text-black/70 md:flex"
+            className="hidden h-8 w-[220px] items-center gap-2 rounded-[10px] border border-line bg-white/60 px-2.5 text-[13px] text-black/45 transition-colors hover:border-black/20 hover:text-black/70 md:flex"
           >
             <Icon name="search" size={15} />
             Search

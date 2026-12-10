@@ -20,12 +20,12 @@ export default function ProfilePage() {
 const ROLE = { owner: "Owner", admin: "Admin", member: "Member" } as const;
 const ACT_ICON: Record<string, { icon: IconName; tone: string }> = {
   created: { icon: "plus", tone: "bg-cream text-black/70" },
-  sent: { icon: "send", tone: "bg-[#e8effb] text-[#1f5fbf]" },
-  viewed: { icon: "eye", tone: "bg-[#f1ecfb] text-[#6b3fc4]" },
-  payment: { icon: "check", tone: "bg-[#e8f4ec] text-[#22703d]" },
-  accepted: { icon: "check", tone: "bg-[#e8f4ec] text-[#22703d]" },
-  declined: { icon: "close", tone: "bg-[#fdecec] text-[#b42318]" },
-  reminder: { icon: "bell", tone: "bg-[#fdf3e1] text-[#9a5b06]" },
+  sent: { icon: "send", tone: "bg-info-soft text-info" },
+  viewed: { icon: "eye", tone: "bg-violet-soft text-violet" },
+  payment: { icon: "check", tone: "bg-ok-soft text-ok" },
+  accepted: { icon: "check", tone: "bg-ok-soft text-ok" },
+  declined: { icon: "close", tone: "bg-bad-soft text-bad" },
+  reminder: { icon: "bell", tone: "bg-warn-soft text-warn" },
   voided: { icon: "trash", tone: "bg-black/[0.05] text-black/50" },
   converted: { icon: "invoice", tone: "bg-cream text-black/70" },
 };
@@ -39,7 +39,7 @@ async function Profile() {
   const meta = user.user_metadata ?? {};
   const name = (meta.full_name as string | undefined) || user.email!.split("@")[0]!;
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("") || "?";
-  const accent = business.brand_color && business.brand_color !== "#000000" ? business.brand_color : "#3b281d";
+  const accent = business.brand_color && business.brand_color !== "#000000" ? business.brand_color : "#e8743d";
   const today = todayIso();
 
   const { data: docs } = await supabase
@@ -101,9 +101,9 @@ async function Profile() {
             </defs>
             <rect width="100%" height="100%" fill="url(#grid)" />
           </svg>
-          <div className="absolute -right-16 -bottom-24 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
+          <div className="absolute -right-16 -bottom-24 h-64 w-64 rounded-full bg-snow/10 blur-2xl" />
           <div className="absolute top-4 right-4 flex gap-2">
-            <LinkButton href="/app/settings/profile" size="sm" icon="edit" className="border-white/30 bg-white/15 text-white backdrop-blur hover:bg-white/25">
+            <LinkButton href="/app/settings/profile" size="sm" icon="edit" className="bg-ink/25 text-snow ring-snow/25 backdrop-blur hover:bg-ink/40">
               Edit profile
             </LinkButton>
           </div>
@@ -111,8 +111,8 @@ async function Profile() {
         <div className="px-5 pb-6 md:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:gap-6">
             <span
-              className="relative z-10 -mt-14 flex h-28 w-28 shrink-0 items-center justify-center rounded-[28px] border-[5px] border-white text-[38px] font-semibold tracking-[-0.02em] text-white shadow-[0_14px_30px_-12px_rgba(0,0,0,0.45)] md:-mt-16 md:h-32 md:w-32 md:text-[44px]"
-              style={{ background: `linear-gradient(145deg, ${accent}, #1d140e)` }}
+              className="relative z-10 -mt-14 flex h-28 w-28 shrink-0 items-center justify-center rounded-[28px] border-[5px] border-white text-[38px] font-semibold tracking-[-0.02em] text-snow shadow-[0_14px_30px_-12px_rgba(0,0,0,0.45)] md:-mt-16 md:h-32 md:w-32 md:text-[44px]"
+              style={{ background: `linear-gradient(145deg, ${accent}, #0c0b0a)` }}
             >
               {initials}
             </span>
@@ -167,7 +167,7 @@ async function Profile() {
               <Icon name={s.icon} size={16} className="text-black/30" />
             </div>
             <div className="tnum mt-2 text-[22px] font-semibold tracking-[-0.02em] md:text-[26px]">{s.value}</div>
-            <div className={`mt-0.5 text-[12.5px] ${s.warn ? "font-medium text-[#b42318]" : "text-black/45"}`}>{s.sub}</div>
+            <div className={`mt-0.5 text-[12.5px] ${s.warn ? "font-medium text-bad" : "text-black/45"}`}>{s.sub}</div>
           </div>
         ))}
       </div>
@@ -179,7 +179,7 @@ async function Profile() {
             title="Your invoicing, last 6 months"
             action={
               change !== null && (
-                <span className={`text-[12.5px] font-medium ${change >= 0 ? "text-[#22703d]" : "text-[#b42318]"}`}>
+                <span className={`text-[12.5px] font-medium ${change >= 0 ? "text-ok" : "text-bad"}`}>
                   {change >= 0 ? "▲" : "▼"} {Math.abs(change)}% vs last month
                 </span>
               )
@@ -194,7 +194,7 @@ async function Profile() {
                   <span className="tnum text-[11px] text-black/45 opacity-0 transition-opacity group-hover:opacity-100">{m.total ? moneyShort(m.total) : ""}</span>
                   <div
                     className="w-full max-w-[48px] rounded-t-lg transition-all"
-                    style={{ height: `${Math.max(3, (m.total / peak) * 100)}%`, background: i === 5 ? accent : `${accent}33` }}
+                    style={{ height: `${Math.max(3, (m.total / peak) * 100)}%`, background: i === 5 ? `linear-gradient(180deg, ${accent}, ${accent}aa)` : "color-mix(in oklab, var(--color-black) 12%, transparent)" }}
                     title={money(m.total)}
                   />
                   <span className={`text-[12px] ${i === 5 ? "font-medium text-black" : "text-black/45"}`}>{m.label}</span>
@@ -218,7 +218,7 @@ async function Profile() {
                   const st = docStatus({ status: d.status!, kind: d.kind, is_overdue: d.is_overdue }, today);
                   return (
                     <li key={d.id}>
-                      <Link href={`/app/${d.kind === "quote" ? "quotes" : "invoices"}/${d.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-[#fbfaf9]">
+                      <Link href={`/app/${d.kind === "quote" ? "quotes" : "invoices"}/${d.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-hover">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream text-black/65">
                           <Icon name={d.kind === "quote" ? "quote" : "invoice"} size={16} />
                         </span>

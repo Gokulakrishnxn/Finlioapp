@@ -11,6 +11,24 @@
   --subtle: #919191;
   --line: #e8e4df;
   --accent: #d9622b;
+
+  /* Semantic app tokens (light defaults; the app overrides them in .app-dark). */
+  --canvas: #fbfaf8;
+  --soft: #f8f7f5;
+  --hover: #fbfaf9;
+  --ok: #22703d;
+  --ok-soft: #e8f4ec;
+  --ok-strong: #2f9e57;
+  --bad: #b42318;
+  --bad-soft: #fdf3f1;
+  --bad-ring: #f2d4cf;
+  --warn: #9a5b06;
+  --warn-soft: #fdf3e1;
+  --info: #2457a6;
+  --info-soft: #eaf1fb;
+  --violet: #6b3fc4;
+  --violet-soft: #f1ecfb;
+  --focus: rgba(0, 0, 0, 0.06);
 }
 
 @theme inline {
@@ -24,6 +42,23 @@
   --color-subtle: var(--subtle);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-canvas: var(--canvas);
+  --color-soft: var(--soft);
+  --color-hover: var(--hover);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-strong: var(--ok-strong);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-ring: var(--bad-ring);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-snow: #ffffff;
+  --color-ink: #000000;
   --font-sans: var(--font-inter);
   --font-mono: var(--font-plex-mono);
   --font-serif: var(--font-adamina);
@@ -324,4 +359,115 @@ details.smooth[open]::details-content {
   body * { visibility: hidden; }
   .print-area, .print-area * { visibility: visible; }
   .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; }
+}
+
+/* ================================================================
+   App theme: dark only.
+   Tailwind utilities read colours from CSS variables, so redefining
+   them on the app root flips every bg-white / text-black/55 / border-line
+   without touching components. `snow` and `ink` stay fixed for text on
+   brand colours and for modal scrims.
+   ================================================================ */
+.app-dark {
+  color-scheme: dark;
+  --color-white: #141312; /* surfaces: cards, menus, inputs */
+  --color-black: #f3efea; /* foreground */
+  --background: #0c0b0a;
+  --foreground: #f3efea;
+  --canvas: #0c0b0a;
+  --cream: #201e1b; /* hover / selected */
+  --sand: #262320;
+  --line: #2a2724;
+  --espresso: #e9c7aa;
+  --espresso-hover: #f4d8c0;
+  --muted: rgba(243, 239, 234, 0.62);
+  --subtle: #8b857e;
+  --accent: #e8743d;
+  --soft: #181614;
+  --hover: #1a1816;
+  --ok: #5cc98a;
+  --ok-soft: rgba(92, 201, 138, 0.12);
+  --ok-strong: #2f9e57;
+  --bad: #f2806a;
+  --bad-soft: rgba(242, 128, 106, 0.11);
+  --bad-ring: rgba(242, 128, 106, 0.32);
+  --warn: #f0b860;
+  --warn-soft: rgba(240, 184, 96, 0.12);
+  --info: #86aef2;
+  --info-soft: rgba(134, 174, 242, 0.13);
+  --violet: #b9a0f2;
+  --violet-soft: rgba(185, 160, 242, 0.13);
+  --focus: rgba(232, 116, 61, 0.22);
+  background: var(--canvas);
+  color: var(--foreground);
+}
+/* Page chrome behind the app (overscroll, safe areas). */
+html:has(.app-dark),
+body:has(.app-dark) {
+  background: #0c0b0a;
+  color-scheme: dark;
+}
+.app-dark ::selection {
+  background: rgba(232, 116, 61, 0.35);
+  color: #fff;
+}
+/* Soft brand glow at the top of every app page. */
+.app-glow {
+  background:
+    radial-gradient(900px 360px at 18% -140px, rgba(232, 116, 61, 0.11), transparent 70%),
+    radial-gradient(700px 300px at 92% -160px, rgba(233, 199, 170, 0.07), transparent 70%);
+}
+/* Raised surfaces get a faint top highlight, like light catching an edge. */
+.app-dark .surface {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.app-dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.app-dark ::-webkit-scrollbar-thumb {
+  background: #2e2a27;
+  border-radius: 999px;
+  border: 2px solid #0c0b0a;
+}
+.app-dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.app-dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+}
+
+/* Documents and customer-facing previews keep their real, light look. */
+.theme-light {
+  color-scheme: light;
+  --color-white: #fff;
+  --color-black: #000;
+  --background: #fff;
+  --foreground: #000;
+  --canvas: #fbfaf8;
+  --cream: #f7f4f2;
+  --sand: #f3eee8;
+  --line: #e8e4df;
+  --espresso: #3b281d;
+  --espresso-hover: #2a1c14;
+  --muted: rgba(0, 0, 0, 0.65);
+  --subtle: #919191;
+  --accent: #d9622b;
+  --soft: #f8f7f5;
+  --hover: #fbfaf9;
+  --ok: #22703d;
+  --ok-soft: #e8f4ec;
+  --bad: #b42318;
+  --bad-soft: #fdf3f1;
+  --bad-ring: #f2d4cf;
+  --warn: #9a5b06;
+  --warn-soft: #fdf3e1;
+  --info: #2457a6;
+  --info-soft: #eaf1fb;
+  --violet: #6b3fc4;
+  --violet-soft: #f1ecfb;
+  --focus: rgba(0, 0, 0, 0.06);
+  color: #000;
 }

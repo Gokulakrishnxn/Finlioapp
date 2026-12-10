@@ -46,7 +46,7 @@ async function Settings() {
             </span>
           </div>
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
-            <div className="h-full rounded-full bg-[#22703d] transition-all" style={{ width: `${(done / checks.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-ok transition-all" style={{ width: `${(done / checks.length) * 100}%` }} />
           </div>
         </div>
       )}
