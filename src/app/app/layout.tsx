@@ -28,7 +28,7 @@ async function Account({ compact }: { compact?: boolean }) {
 function ShellFallback() {
   return (
     <div className="app-dark bg-canvas flex min-h-dvh">
-      <div className="hidden w-[248px] shrink-0 border-r border-line md:block" />
+      <div className="hidden w-[52px] shrink-0 border-r border-line md:block" />
       <div className="flex-1 px-4 py-6 sm:px-8">
         <PageSkeleton />
       </div>
@@ -52,6 +52,13 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
         account={
           <Suspense fallback={<Skeleton className="h-11 w-full" />}>
             <Account />
+          </Suspense>
+        }
+        accountCompact={
+          <Suspense
+            fallback={<Skeleton className="h-[30px] w-[30px] rounded-full" />}
+          >
+            <Account compact />
           </Suspense>
         }
       >
