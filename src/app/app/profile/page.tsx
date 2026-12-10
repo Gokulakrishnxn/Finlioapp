@@ -39,7 +39,7 @@ async function Profile() {
   const meta = user.user_metadata ?? {};
   const name = (meta.full_name as string | undefined) || user.email!.split("@")[0]!;
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("") || "?";
-  const accent = business.brand_color && business.brand_color !== "#000000" ? business.brand_color : "#8b857e";
+  const accent = "#3b82f6";
   const today = todayIso();
 
   const { data: docs } = await supabase
@@ -186,7 +186,7 @@ async function Profile() {
                   <span className="tnum text-[11px] text-black/45 opacity-0 transition-opacity group-hover:opacity-100">{m.total ? moneyShort(m.total) : ""}</span>
                   <div
                     className="w-full max-w-[48px] rounded-t-lg transition-all"
-                    style={{ height: `${Math.max(3, (m.total / peak) * 100)}%`, background: i === 5 ? "var(--color-black)" : "color-mix(in oklab, var(--color-black) 14%, transparent)" }}
+                    style={{ height: `${Math.max(3, (m.total / peak) * 100)}%`, background: i === 5 ? "var(--accent)" : "color-mix(in oklab, var(--color-black) 14%, transparent)" }}
                     title={money(m.total)}
                   />
                   <span className={`text-[12px] ${i === 5 ? "font-medium text-black" : "text-black/45"}`}>{m.label}</span>

@@ -61,7 +61,7 @@ function CreateMenu() {
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => setOpen((o) => !o)}
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-white transition-transform hover:scale-105 active:scale-95"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-snow transition-transform hover:scale-105 active:scale-95"
       >
         <Icon name="plus" size={18} strokeWidth={2} className={`transition-transform duration-200 ${open ? "rotate-45" : ""}`} />
       </button>
@@ -100,7 +100,7 @@ function Rail({ pathname, account }: { pathname: string; account: ReactNode }) {
                 href={item.href}
                 aria-label={item.label}
                 aria-current={active ? "page" : undefined}
-                className={`group relative flex h-9 w-9 items-center justify-center rounded-[10px] transition-colors ${active ? "bg-cream text-black ring-1 ring-line before:absolute before:-left-[10px] before:h-4 before:w-[3px] before:rounded-full before:bg-black/70" : "text-black/50 hover:bg-cream hover:text-black"}`}
+                className={`group relative flex h-9 w-9 items-center justify-center rounded-[10px] transition-colors ${active ? "bg-accent/12 text-accent before:absolute before:-left-[10px] before:h-4 before:w-[3px] before:rounded-full before:bg-accent" : "text-black/50 hover:bg-cream hover:text-black"}`}
               >
                 <Icon name={item.icon} size={18} />
                 <span className="pointer-events-none absolute left-11 z-50 whitespace-nowrap rounded-md border border-line bg-white px-2 py-1 text-[12px] font-medium text-black opacity-0 transition-opacity delay-150 group-hover:opacity-100">
@@ -131,7 +131,7 @@ function SubNav({ pathname }: { pathname: string }) {
               <Link
                 href={s.href}
                 aria-current={current === s.href ? "page" : undefined}
-                className={`block rounded-lg px-2 py-1.5 text-[14px] transition-colors ${current === s.href ? "bg-cream font-medium text-black ring-1 ring-line" : "text-black/55 hover:bg-cream/70 hover:text-black"}`}
+                className={`block rounded-lg px-2 py-1.5 text-[14px] transition-colors ${current === s.href ? "bg-accent/10 font-medium text-accent" : "text-black/55 hover:bg-cream/70 hover:text-black"}`}
               >
                 {s.label}
               </Link>
@@ -146,7 +146,7 @@ function SubNav({ pathname }: { pathname: string }) {
             <Link
               key={s.href}
               href={s.href}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] transition-colors ${current === s.href ? "bg-black font-medium text-white" : "text-black/60 hover:bg-cream"}`}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] transition-colors ${current === s.href ? "bg-accent font-medium text-snow" : "text-black/60 hover:bg-cream"}`}
             >
               {s.label}
             </Link>
@@ -176,7 +176,7 @@ function MobileDrawer({ open, onClose, pathname, account }: { open: boolean; onC
         key={href}
         href={href}
         onClick={onClose}
-        className={`flex items-center gap-3 rounded-[10px] px-2.5 py-2.5 text-[15px] transition-colors ${active ? "bg-cream font-medium" : "hover:bg-cream"}`}
+        className={`flex items-center gap-3 rounded-[10px] px-2.5 py-2.5 text-[15px] transition-colors ${active ? "bg-accent/10 font-medium text-accent" : "hover:bg-cream"}`}
       >
         <Icon name={icon} size={19} className="text-black/70" />
         {label}
@@ -235,7 +235,7 @@ export default function AppShell({ workspace, account, accountCompact, children 
         <button type="button" aria-label="Open navigation" onClick={() => setDrawer(true)} className="-ml-1 flex h-8 w-8 items-center justify-center rounded-lg text-black/70 hover:bg-cream md:hidden">
           <Icon name="sidebar" size={18} />
         </button>
-        <Link href="/app" aria-label="Finlio overview" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-black text-[15px] font-semibold leading-none tracking-[-0.04em] text-white">
+        <Link href="/app" aria-label="Finlio overview" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-accent text-[15px] font-semibold leading-none tracking-[-0.04em] text-snow">
           f
         </Link>
         <span className="text-black/20">/</span>

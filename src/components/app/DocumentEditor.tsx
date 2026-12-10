@@ -561,7 +561,7 @@ export default function DocumentEditor({
                             key={d}
                             type="button"
                             onClick={() => setDueDate(v)}
-                            className={`rounded-full px-2 py-0.5 text-[12px] transition-colors ${dueDate === v ? "bg-black text-white" : "bg-black/[0.05] text-black/60 hover:bg-black/10"}`}
+                            className={`rounded-full px-2 py-0.5 text-[12px] transition-colors ${dueDate === v ? "bg-accent text-snow" : "bg-black/[0.05] text-black/60 hover:bg-black/10"}`}
                           >
                             {d === 0 ? "On receipt" : `${d} days`}
                           </button>

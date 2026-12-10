@@ -110,13 +110,13 @@ async function Payments({ searchParams }: { searchParams: PageProps<"/app/paymen
             <>
               <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-black/[0.06]">
                 {byMethod.map(([k, v], i) => (
-                  <span key={k} style={{ width: `${(v / received) * 100}%`, background: ["#f3efea", "#bdb6ae", "#8b857e", "#625d58", "#45413d"][i % 5] }} />
+                  <span key={k} style={{ width: `${(v / received) * 100}%`, background: ["#3b82f6", "#93c5fd", "#1d4ed8", "#bfdbfe", "#64748b"][i % 5] }} />
                 ))}
               </div>
               <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-black/60">
                 {byMethod.map(([k, v], i) => (
                   <li key={k} className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full" style={{ background: ["#f3efea", "#bdb6ae", "#8b857e", "#625d58", "#45413d"][i % 5] }} />
+                    <span className="h-2 w-2 rounded-full" style={{ background: ["#3b82f6", "#93c5fd", "#1d4ed8", "#bfdbfe", "#64748b"][i % 5] }} />
                     {METHOD_LABEL[k as keyof typeof METHOD_LABEL]} <span className="tnum text-black/45">{Math.round((v / received) * 100)}%</span>
                   </li>
                 ))}
@@ -131,7 +131,7 @@ async function Payments({ searchParams }: { searchParams: PageProps<"/app/paymen
           <Link
             key={t.key}
             href={t.key === "all" ? "/app/payments" : `/app/payments?tab=${t.key}`}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] transition-colors ${tab === t.key ? "bg-black font-medium text-white" : "text-black/60 hover:bg-cream"}`}
+            className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] transition-colors ${tab === t.key ? "bg-accent font-medium text-snow" : "text-black/60 hover:bg-cream"}`}
           >
             {t.label}
           </Link>

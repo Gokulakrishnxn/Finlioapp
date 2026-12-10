@@ -132,7 +132,7 @@ export default function ProductList({ items, openNew }: { items: Product[]; open
                   key={t}
                   type="button"
                   onClick={() => setView(t)}
-                  className={`rounded-full px-3 py-1.5 text-[13px] capitalize transition-colors ${view === t ? "bg-black font-medium text-white" : "text-black/60 hover:bg-cream"}`}
+                  className={`rounded-full px-3 py-1.5 text-[13px] capitalize transition-colors ${view === t ? "bg-accent font-medium text-snow" : "text-black/60 hover:bg-cream"}`}
                 >
                   {t}
                 </button>

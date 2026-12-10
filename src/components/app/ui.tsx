@@ -5,10 +5,10 @@ import type { Tone } from "@/lib/status";
 
 /* ---------- Buttons ---------- */
 const BTN = {
-  base: "inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] font-medium transition-[background,color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/60",
+  base: "inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] font-medium transition-[background,color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
   size: { sm: "h-8 px-3 text-[13px]", md: "h-9 px-3.5 text-[14px]", lg: "h-11 px-5 text-[15px]" },
   variant: {
-    primary: "bg-black text-white hover:bg-black/90",
+    primary: "bg-accent text-snow hover:bg-accent/90",
     secondary: "bg-white text-black ring-1 ring-inset ring-line hover:bg-cream hover:ring-black/15",
     ghost: "text-black/70 hover:bg-cream hover:text-black",
     danger: "bg-white text-bad ring-1 ring-inset ring-bad-ring hover:bg-bad-soft",
@@ -74,7 +74,7 @@ export function Card({ children, className = "", title, action, padded = true }:
 export function EmptyState({ icon, title, children, action }: { icon: IconName; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-soft px-6 py-14 text-center md:py-20">
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-black/70">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-accent/10 text-accent">
         <Icon name={icon} size={20} />
       </span>
       <h2 className="mt-4 text-[16px] font-semibold">{title}</h2>
@@ -91,7 +91,7 @@ const TONE: Record<Tone, string> = {
   green: "bg-ok-soft text-ok",
   amber: "bg-warn-soft text-warn",
   red: "bg-bad-soft text-bad",
-  brown: "bg-cream text-espresso",
+  brown: "bg-accent/12 text-accent",
 };
 export function Badge({ tone = "gray", children }: { tone?: Tone; children: ReactNode }) {
   return (
@@ -104,7 +104,7 @@ export function Badge({ tone = "gray", children }: { tone?: Tone; children: Reac
 
 /* ---------- Forms (uncontrolled-friendly, server-safe) ---------- */
 export const inputCls =
-  "h-10 w-full min-w-0 rounded-[10px] border border-line bg-soft px-3 text-[14px] text-black placeholder:text-black/30 transition-[border,box-shadow,background] outline-none hover:border-black/20 focus:border-black/40 focus:bg-white focus:shadow-[0_0_0_3px_var(--focus)] disabled:bg-cream disabled:text-black/50 aria-[invalid=true]:border-bad";
+  "h-10 w-full min-w-0 rounded-[10px] border border-line bg-soft px-3 text-[14px] text-black placeholder:text-black/30 transition-[border,box-shadow,background] outline-none hover:border-black/20 focus:border-accent focus:bg-white focus:shadow-[0_0_0_3px_var(--focus)] disabled:bg-cream disabled:text-black/50 aria-[invalid=true]:border-bad";
 
 export function Label({ children, htmlFor, required, hint }: { children: ReactNode; htmlFor?: string; required?: boolean; hint?: ReactNode }) {
   return (

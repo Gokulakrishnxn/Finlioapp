@@ -378,11 +378,11 @@ details.smooth[open]::details-content {
   --cream: #201e1b; /* hover / selected */
   --sand: #262320;
   --line: #2a2724;
-  --espresso: #e9c7aa;
-  --espresso-hover: #f4d8c0;
+  --espresso: #93c5fd;
+  --espresso-hover: #bfdbfe;
   --muted: rgba(243, 239, 234, 0.62);
   --subtle: #8b857e;
-  --accent: #f3efea;
+  --accent: #3b82f6;
   --soft: #181614;
   --hover: #1a1816;
   --ok: #5cc98a;
@@ -393,11 +393,11 @@ details.smooth[open]::details-content {
   --bad-ring: rgba(242, 128, 106, 0.32);
   --warn: #f0b860;
   --warn-soft: rgba(240, 184, 96, 0.12);
-  --info: #86aef2;
-  --info-soft: rgba(134, 174, 242, 0.13);
+  --info: #60a5fa;
+  --info-soft: rgba(59, 130, 246, 0.13);
   --violet: #b9a0f2;
   --violet-soft: rgba(185, 160, 242, 0.13);
-  --focus: rgba(243, 239, 234, 0.08);
+  --focus: rgba(59, 130, 246, 0.25);
   background: var(--canvas);
   color: var(--foreground);
 }
@@ -408,7 +408,7 @@ body:has(.app-dark) {
   color-scheme: dark;
 }
 .app-dark ::selection {
-  background: rgba(243, 239, 234, 0.22);
+  background: rgba(59, 130, 246, 0.35);
   color: #fff;
 }
 .app-dark ::-webkit-scrollbar {

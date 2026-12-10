@@ -114,7 +114,7 @@ async function Overview() {
       {setupLeft > 0 && (
         <Card className="mb-5" title={`Get set up · ${setup.length - setupLeft} of ${setup.length} done`}>
           <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
-            <div className="h-full rounded-full bg-black transition-[width] duration-700" style={{ width: `${((setup.length - setupLeft) / setup.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-accent transition-[width] duration-700" style={{ width: `${((setup.length - setupLeft) / setup.length) * 100}%` }} />
           </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {setup.map((s) => (

@@ -39,7 +39,7 @@ async function Section({ searchParams }: { searchParams: PageProps<"/app/setting
           <Link
             key={f.key}
             href={f.key === "all" ? "/app/settings/emails" : `/app/settings/emails?kind=${f.key}`}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] transition-colors ${kind === f.key ? "bg-black font-medium text-white" : "text-black/60 hover:bg-cream"}`}
+            className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] transition-colors ${kind === f.key ? "bg-accent font-medium text-snow" : "text-black/60 hover:bg-cream"}`}
           >
             {f.label}
           </Link>

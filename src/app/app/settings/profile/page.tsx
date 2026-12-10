@@ -76,10 +76,7 @@ async function Profile() {
     .slice(0, 2)
     .map((w) => w[0]!.toUpperCase())
     .join("");
-  const accent =
-    business.brand_color && business.brand_color !== "#000000"
-      ? business.brand_color
-      : "#8b857e";
+  const accent = "#3b82f6";
 
   const SECTIONS = [
     { href: "#details", label: "Personal details", icon: "user" },

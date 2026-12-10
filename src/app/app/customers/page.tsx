@@ -78,7 +78,7 @@ async function Customers({ searchParams }: { searchParams: PageProps<"/app/custo
             { label: "Active", href: "/app/customers", on: !archived },
             { label: "Archived", href: "/app/customers?view=archived", on: archived },
           ].map((t) => (
-            <Link key={t.label} href={t.href} className={`rounded-full px-3 py-1.5 text-[13px] transition-colors ${t.on ? "bg-black font-medium text-white" : "text-black/60 hover:bg-cream"}`}>
+            <Link key={t.label} href={t.href} className={`rounded-full px-3 py-1.5 text-[13px] transition-colors ${t.on ? "bg-accent font-medium text-snow" : "text-black/60 hover:bg-cream"}`}>
               {t.label}
             </Link>
           ))}

@@ -95,7 +95,7 @@ export async function DocList({ kind, searchParams }: { kind: Kind; searchParams
             <Link
               key={t.key}
               href={t.key === "all" ? base(kind) : `${base(kind)}?status=${t.key}`}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] transition-colors ${tab === t.key ? "bg-black font-medium text-white" : "text-black/60 hover:bg-cream"}`}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] transition-colors ${tab === t.key ? "bg-accent font-medium text-snow" : "text-black/60 hover:bg-cream"}`}
             >
               {t.label}
             </Link>

@@ -294,7 +294,7 @@ function DayChips({ value, onChange, options, suffix, disabled }: { value: numbe
             type="button"
             aria-pressed={on}
             onClick={() => onChange(on ? value.filter((x) => x !== d) : [...value, d].sort((a, b) => a - b))}
-            className={`rounded-full border px-3 py-1.5 text-[13px] transition-colors ${on ? "border-black bg-black text-white" : "border-line text-black/65 hover:border-black/30"}`}
+            className={`rounded-full border px-3 py-1.5 text-[13px] transition-colors ${on ? "border-accent bg-accent text-snow" : "border-line text-black/65 hover:border-black/30"}`}
           >
             {d} {d === 1 ? "day" : "days"} {suffix}
           </button>

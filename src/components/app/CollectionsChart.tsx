@@ -48,7 +48,7 @@ export default function CollectionsChart({ data }: { data: Point[] }) {
                 <div key={d.month} className="relative flex h-full flex-1 items-end justify-center" onMouseEnter={() => setHover(i)}>
                   {/* hit target is the full column, larger than the mark */}
                   <div
-                    className={`w-[min(36px,60%)] rounded-t-[4px] transition-[height,background] duration-500 ease-out ${hover === i ? "bg-black" : "bg-espresso"} ${hover !== null && hover !== i ? "opacity-40" : ""}`}
+                    className={`w-[min(36px,60%)] rounded-t-[4px] transition-[height,background] duration-500 ease-out ${hover === i ? "bg-accent" : "bg-accent/70"} ${hover !== null && hover !== i ? "opacity-40" : ""}`}
                     style={{ height: h }}
                   />
                   {hover === i && (
